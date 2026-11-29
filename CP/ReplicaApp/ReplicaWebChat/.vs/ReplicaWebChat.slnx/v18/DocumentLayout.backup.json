@@ -3,16 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\interlocutorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\interlocutorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\dtos\\insertuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\insertuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92901EC2-01CB-5732-F8C7-B2FE74B5CD80}|ReplicaWebApp\\ReplicaWebApp.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicawebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{92901EC2-01CB-5732-F8C7-B2FE74B5CD80}|ReplicaWebApp\\ReplicaWebApp.csproj|solutionrelative:replicawebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\dtos\\interlocutordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\interlocutordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\smtpservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\smtpservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\messageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\messageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\messageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\messageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\interlocutorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\interlocutorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\chatservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -43,22 +59,6 @@
       "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\privatechatdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\services\\smtpservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\smtpservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\dtos\\currentuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\currentuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\dtos\\interlocutordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\interlocutordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\dtos\\insertuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\insertuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\courseproject\\cp\\replicaapp\\replicawebchat\\replicalibrary\\dtos\\groupmessagedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\dtos\\groupmessagedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -74,7 +74,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 283,
-          "SelectedChildIndex": 20,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Bookmark",
@@ -114,33 +114,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaWebApp\\Program.cs",
+              "RelativeDocumentMoniker": "ReplicaWebApp\\Program.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaWebApp\\Program.cs",
+              "RelativeToolTip": "ReplicaWebApp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T14:32:06.739Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "InsertUserDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\InsertUserDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\InsertUserDto.cs",
               "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\InsertUserDto.cs",
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\InsertUserDto.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAkAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T23:15:05.993Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "CurrentUserDto.cs",
-              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\CurrentUserDto.cs",
-              "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\CurrentUserDto.cs",
-              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\CurrentUserDto.cs",
-              "RelativeToolTip": "ReplicaLibrary\\DTOs\\CurrentUserDto.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAowA8AAAA5AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T23:01:24.401Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 2,
               "Title": "InterlocutorDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\InterlocutorDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\InterlocutorDto.cs",
@@ -148,8 +147,7 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\InterlocutorDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:08:01.028Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:08:01.028Z"
             },
             {
               "$type": "Document",
@@ -161,12 +159,11 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\PrivateMessageDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:09:46.342Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:09:46.342Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "InterlocutorDetailsDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\InterlocutorDetailsDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\InterlocutorDetailsDto.cs",
@@ -174,12 +171,11 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\InterlocutorDetailsDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:21:48.984Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:21:48.984Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 13,
               "Title": "PrivateChatDetailsDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\PrivateChatDetailsDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\PrivateChatDetailsDto.cs",
@@ -187,12 +183,11 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\PrivateChatDetailsDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T17:09:17.942Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T17:09:17.942Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
               "Title": "GroupDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\GroupDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\GroupDto.cs",
@@ -200,8 +195,7 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\GroupDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:06:28.306Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:06:28.306Z"
             },
             {
               "$type": "Document",
@@ -213,12 +207,11 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\GroupMessageDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:09:40.855Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:09:40.855Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 10,
               "Title": "GroupDetailsDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\GroupDetailsDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\GroupDetailsDto.cs",
@@ -226,12 +219,11 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\GroupDetailsDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:22:52.916Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:22:52.916Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "GroupChatDetailsDto.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\DTOs\\GroupChatDetailsDto.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\DTOs\\GroupChatDetailsDto.cs",
@@ -239,25 +231,23 @@
               "RelativeToolTip": "ReplicaLibrary\\DTOs\\GroupChatDetailsDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T18:41:48.76Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T18:41:48.76Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "GroupService.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\GroupService.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\GroupService.cs",
               "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\GroupService.cs",
               "RelativeToolTip": "ReplicaLibrary\\Services\\GroupService.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACkAAAAAAAAAAIBJwEQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T21:05:48.361Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T21:05:48.361Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "InterlocutorService.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\InterlocutorService.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\InterlocutorService.cs",
@@ -265,12 +255,11 @@
               "RelativeToolTip": "ReplicaLibrary\\Services\\InterlocutorService.cs",
               "ViewState": "AgIAADAAAAAAAAAAAAAowD8AAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T19:04:38.939Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T19:04:38.939Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "ChatService.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\ChatService.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\ChatService.cs",
@@ -278,47 +267,43 @@
               "RelativeToolTip": "ReplicaLibrary\\Services\\ChatService.cs",
               "ViewState": "AgIAACIAAAAAAAAAAAAgwCkAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T18:22:42.154Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T18:22:42.154Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "MessageService.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\MessageService.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\MessageService.cs",
               "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\MessageService.cs",
               "RelativeToolTip": "ReplicaLibrary\\Services\\MessageService.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAgwCwAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAIBJwB8AAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T22:36:09.827Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T22:36:09.827Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 3,
               "Title": "SmtpService.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\SmtpService.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\SmtpService.cs",
               "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\SmtpService.cs",
               "RelativeToolTip": "ReplicaLibrary\\Services\\SmtpService.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAwwBEAAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAowBYAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T23:00:32.336Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T23:00:32.336Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "UserService.cs",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\UserService.cs",
               "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\UserService.cs",
               "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaLibrary\\Services\\UserService.cs",
               "RelativeToolTip": "ReplicaLibrary\\Services\\UserService.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAgwAsAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAwwAsAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T22:59:29.886Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T22:59:29.886Z"
             }
           ]
         }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
+using ReplicaLibrary.Models;
 
 namespace ReplicaLibrary.Services
 {
@@ -60,6 +61,43 @@ namespace ReplicaLibrary.Services
 
             chat.Messages = await messageService.GetGroupMessagesByChatIdAsync(userId, chatId);
             return chat;
+        }
+
+        public async Task DeleteChatForMyselfByIdAsync(Guid chatId, Guid userId)
+        {
+            var chat = await replicaDbContext.Chats
+                .Where(c => c.ChatId == chatId
+                    && c.UserChats.Any(uc => uc.UserId == userId
+                        && uc.LeftDateTime == null
+                        && uc.DeletedDateTime == null
+                        && uc.ClearedDateTime == null))
+                .FirstOrDefaultAsync();
+
+            if(chat == null)
+                throw new InvalidOperationException($"Cannot delete chat");
+
+
+
+
+            replicaDbContext.Update(chat);
+            await replicaDbContext.SaveChangesAsync();
+        }
+
+        public async Task DeleteChatForEveryoneByIdAsync(Guid chatId, Guid userId)
+        {
+            var chat = await replicaDbContext.Chats
+                .Where(c => c.ChatId == chatId
+                    && c.UserChats.Any(uc => uc.UserId == userId
+                        && uc.LeftDateTime == null
+                        && uc.DeletedDateTime == null
+                        && uc.ClearedDateTime == null))
+                .FirstOrDefaultAsync();
+
+            if (chat == null)
+                throw new InvalidOperationException($"Cannot delete chat");
+
+            replicaDbContext.Remove(chat);
+            await replicaDbContext.SaveChangesAsync();
         }
     }
 }

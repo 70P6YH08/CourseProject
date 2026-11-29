@@ -1,6 +1,25 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
+using ReplicaLibrary.Contexts;
 using ReplicaWebApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration
+    .GetConnectionString("ReplicaDBConnectionString")
+        ?? throw new InvalidOperationException("Connection string 'ReplicaDBConnectionString' not found");
+
+builder.Services.AddDbContext<ReplicaDbContext>(options =>
+    options.UseMySQL(connectionString));
+
+builder.Services.AddAuthorization();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+        options.SlidingExpiration = true;
+        options.AccessDeniedPath = "/Forbidden/";
+    });
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -23,5 +42,8 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.Run();

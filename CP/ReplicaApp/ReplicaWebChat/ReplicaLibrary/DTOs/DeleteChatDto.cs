@@ -6,5 +6,7 @@ namespace ReplicaLibrary.DTOs
 {
     public class DeleteChatDto
     {
+        public int ChatId { get; set; }
+
     }
 }

@@ -28,5 +28,21 @@ namespace ReplicaLibrary.Services
 
             return user;
         }
+        public async Task DeleteUserAsync(Guid userId)
+        {
+            var user = await replicaDbContext.Users
+                .Where(u => u.UserId == userId)
+                .FirstOrDefaultAsync();
+
+            if(user is null)
+                throw new ArgumentNullException(nameof(user));
+
+            replicaDbContext.Remove(user);
+            await replicaDbContext.SaveChangesAsync();
+        }
+        public async Task UpdateUserAsync(UpdateUserDto updateUserDto)
+        {
+            pas
+        }
     }
 }
