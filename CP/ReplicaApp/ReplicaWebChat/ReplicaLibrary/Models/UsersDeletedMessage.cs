@@ -7,11 +7,11 @@ public partial class UsersDeletedMessage
 {
     public Guid UsersUserId { get; set; }
 
-    public Guid MessagesMessageId { get; set; }
+    public Guid MessageId { get; set; }
 
     public DateTime DeletedDateTime { get; set; }
 
-    public virtual Message MessagesMessage { get; set; } = null!;
+    public virtual Message Message { get; set; } = null!;
 
     public virtual User UsersUser { get; set; } = null!;
 }

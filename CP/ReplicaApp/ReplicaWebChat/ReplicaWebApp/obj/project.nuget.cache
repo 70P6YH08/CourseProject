@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "W6675B1qkbs=",
+  "dgSpecHash": "cV31IJEqgkE=",
   "success": true,
   "projectFilePath": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat\\ReplicaWebApp\\ReplicaWebApp.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\gorbu\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\gorbu\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\gorbu\\.nuget\\packages\\google.protobuf\\3.35.0\\google.protobuf.3.35.0.nupkg.sha512",
     "C:\\Users\\gorbu\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",

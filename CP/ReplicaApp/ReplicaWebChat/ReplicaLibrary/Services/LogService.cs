@@ -35,7 +35,7 @@ namespace ReplicaLibrary.Services
             {
                 using (StreamWriter streamWriter = new(logPath, true, Encoding.UTF8, 8192))
                 {
-                    await streamWriter.WriteLineAsync($"Ошибка: {exception.ToString()}\n\t[{DateTime.UtcNow.Date:hh:mm:ss dd/MM/yyyy}]\n\n");
+                    await streamWriter.WriteLineAsync($"Ошибка: {exception}\n\t[{DateTime.UtcNow.Date:hh:mm:ss dd/MM/yyyy}]\n\n");
                 }
             }
             catch (FileNotFoundException ex)

@@ -73,7 +73,7 @@ namespace ReplicaLibrary.Services
                         && uc.ClearedDateTime == null))
                 .FirstOrDefaultAsync();
 
-            if(chat == null)
+            if(chat is null)
                 throw new InvalidOperationException($"Cannot delete chat");
 
 
@@ -93,7 +93,7 @@ namespace ReplicaLibrary.Services
                         && uc.ClearedDateTime == null))
                 .FirstOrDefaultAsync();
 
-            if (chat == null)
+            if (chat is null)
                 throw new InvalidOperationException($"Cannot delete chat");
 
             replicaDbContext.Remove(chat);

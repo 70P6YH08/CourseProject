@@ -1,0 +1,27 @@
+/* Theme: y2k. Palette sampled/approximated from the matching poster in пикчи.zip. */
+.theme--y2k {
+  --color-bg: #10131d;
+  --color-bg-elevated: #1c2436;
+  --color-surface: #273650;
+  --color-surface-raised: #3a4b68;
+  --color-surface-muted: #171e2d;
+  --color-sidebar: #0b0d13;
+  --color-sidebar-item: #151a25;
+  --color-sidebar-item-hover: #222b3b;
+  --color-text: #f1f0eb;
+  --color-text-muted: #aab5c8;
+  --color-text-subtle: #737f94;
+  --color-border: #35445e;
+  --color-border-strong: #687a9a;
+  --color-accent: #8298d2;
+  --color-accent-contrast: #10131d;
+  --color-accent-soft: #e9dac0;
+  --color-secondary: #c3d4e7;
+  --color-message-out: #354b6b;
+  --color-message-in: #202a3b;
+  --color-input-bg: #202b42;
+  --color-input-border: #65799c;
+  --color-button-secondary: #465875;
+  --auth-orb-primary: #415181;
+  --auth-orb-secondary: #e9dac0;
+}

@@ -19,13 +19,12 @@ namespace ReplicaLibrary.Services
                 .Select(uc => new InterlocutorDto
                 {
                     UserId = uc.UserId,
-                    DisplayName = uc.User.Name ?? uc.User.Login,
+                    Name = uc.User.Name ?? uc.User.Login,
                     LastActionDateTime = uc.User.LastActionDateTime,
-                    Status = uc.User.Status
                 }).FirstOrDefaultAsync();
 
-            if(interlocutor == null)
-                throw new ArgumentNullException(nameof(interlocutor));
+            if(interlocutor is null)
+                throw new InvalidOperationException(nameof(interlocutor));
 
             return interlocutor;
         }
@@ -43,36 +42,13 @@ namespace ReplicaLibrary.Services
                     BirthdayDate = u.BirthdayDate,
                     ProfileDescription = u.ProfileDescription,
                     LastActionDateTime = u.LastActionDateTime,
-                    Status = u.Status
                 }).FirstOrDefaultAsync();
 
-            if (interlocutorDetails == null)
-                throw new ArgumentNullException(nameof(interlocutorDetails));
+            if (interlocutorDetails is null)
+                throw new InvalidOperationException(nameof(interlocutorDetails));
 
             return interlocutorDetails;
         }
 
-        public async Task<List<InterlocutorDto>> GetListInterlocutorByGroupId(Guid groupId)
-        {
-            var groupMembers = await replicaDbContext.UserChats
-                .AsNoTracking()
-                .Where(uc => uc.Chat.GroupChats
-                    .Any(g => g.GroupId == groupId)
-                    && uc.LeftDateTime == null
-                    && uc.ClearedDateTime == null
-                    && uc.DeletedDateTime == null)
-                .Select(uc => new InterlocutorDto
-                {
-                    UserId = uc.UserId,
-                    DisplayName = uc.User.Name ?? uc.User.Login,
-                    LastActionDateTime = uc.User.LastActionDateTime,
-                    Status = uc.User.Status
-                }).ToListAsync();
-
-            if(groupMembers is null)
-                throw new ArgumentNullException(nameof(groupMembers));
-
-            return groupMembers;
-        }
     }
 }

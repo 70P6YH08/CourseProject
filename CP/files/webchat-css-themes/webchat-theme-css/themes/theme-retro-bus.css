@@ -1,0 +1,27 @@
+/* Theme: retro-bus. Palette sampled/approximated from the matching poster in пикчи.zip. */
+.theme--retro-bus {
+  --color-bg: #20251b;
+  --color-bg-elevated: #303a28;
+  --color-surface: #46543a;
+  --color-surface-raised: #5d6c49;
+  --color-surface-muted: #272d20;
+  --color-sidebar: #151911;
+  --color-sidebar-item: #20251b;
+  --color-sidebar-item-hover: #333c2a;
+  --color-text: #f5edda;
+  --color-text-muted: #c9c49e;
+  --color-text-subtle: #96936d;
+  --color-border: #526044;
+  --color-border-strong: #7d895e;
+  --color-accent: #c2bb3a;
+  --color-accent-contrast: #1d2114;
+  --color-accent-soft: #f5e2b4;
+  --color-secondary: #9fb673;
+  --color-message-out: #586746;
+  --color-message-in: #303a29;
+  --color-input-bg: #37412d;
+  --color-input-border: #7d895e;
+  --color-button-secondary: #626b42;
+  --auth-orb-primary: #c2bb3a;
+  --auth-orb-secondary: #f6e2b4;
+}

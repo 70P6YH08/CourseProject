@@ -12,6 +12,5 @@ namespace ReplicaLibrary.DTOs
         public string Password { get; set; } = null!;
         public string? Name { get; set; }
         public DateTime RegistrationDateTime { get; set; } = DateTime.Now;
-        public string Status { get; set; } = "Active";
     }
 }

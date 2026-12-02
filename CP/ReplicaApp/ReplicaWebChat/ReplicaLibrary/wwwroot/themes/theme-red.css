@@ -1,0 +1,27 @@
+.theme--red {
+  --color-bg: #171313;
+  --color-bg-elevated: #261c1c;
+  --color-surface: #392626;
+  --color-surface-raised: #513333;
+  --color-surface-muted: #201919;
+  --color-sidebar: #0b0909;
+  --color-sidebar-item: #191313;
+  --color-sidebar-item-hover: #2c2020;
+  --color-text: #f5e9e7;
+  --color-text-muted: #c4a8a6;
+  --color-text-subtle: #8f7373;
+  --color-border: #513b3b;
+  --color-border-strong: #805252;
+  --color-accent: #fb7273;
+  --color-accent-contrast: #1c1010;
+  --color-accent-soft: #f5b0a9;
+  --color-secondary: #fb7273;
+  --color-danger: #ff646b;
+  --color-message-out: #633d40;
+  --color-message-in: #2b2020;
+  --color-input-bg: #302222;
+  --color-input-border: #805252;
+  --color-button-secondary: #594143;
+  --auth-orb-primary: #251616;
+  --auth-orb-secondary: #fb7273;
+}

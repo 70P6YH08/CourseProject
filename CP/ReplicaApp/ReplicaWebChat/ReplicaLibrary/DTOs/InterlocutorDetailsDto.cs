@@ -8,6 +8,5 @@
         public DateTime? BirthdayDate { get; set; }
         public string? ProfileDescription { get; set; }
         public DateTime? LastActionDateTime { get; set; }
-        public string Status { get; set; } = null!;
     }
 }

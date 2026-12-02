@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="План.txt" />
+  </Folder>
   <Project Path="ReplicaLibrary/ReplicaLibrary.csproj" />
   <Project Path="ReplicaWebApp/ReplicaWebApp.csproj" />
 </Solution>

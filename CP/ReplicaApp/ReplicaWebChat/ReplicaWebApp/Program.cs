@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
+using ReplicaLibrary.Options;
 using ReplicaWebApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +13,11 @@ var connectionString = builder.Configuration
 builder.Services.AddDbContext<ReplicaDbContext>(options =>
     options.UseMySQL(connectionString));
 
+var smtp = builder.Configuration.GetSection("SMTP");
+builder.Services.Configure<SmtpOptions>(smtp);
+
+builder.Services.AddMemoryCache();
+
 builder.Services.AddAuthorization();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -20,6 +26,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
         options.AccessDeniedPath = "/Forbidden/";
     });
+
+//builder.Services.AddSingleton<>();
+
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

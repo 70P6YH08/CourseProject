@@ -6,3 +6,4 @@ C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\Rep
 C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json

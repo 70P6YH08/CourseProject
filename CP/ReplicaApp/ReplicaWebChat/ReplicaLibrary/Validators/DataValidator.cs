@@ -1,14 +1,14 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace PractLibrary.Services
+namespace ReplicaLibrary.Validators
 {
-    public class DataValidator
+    public class DataValidator : IDataValidator
     {
         private const string _loginRegex = @"^[a-zA-Z0-9_]{3,10}$";
         private const string _emailRegex = @"^[a-zA-Z0-9]{3,}@[a-zA-Z0-9]{2,}\.[a-zA-Z]{2,}$";
         private const string _passwordRegex = @"^(?=.*?[a-z])(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[!@#$%^&*()-]).{12,}$";
 
-        private (bool isValid, string? error) IsValidLogin(string login)
+        public (bool isValid, string? error) IsValidLogin(string login)
         {
             if (String.IsNullOrWhiteSpace(login))
                 return (false, "Логин пуст");
@@ -17,7 +17,7 @@ namespace PractLibrary.Services
             return (true, null);
         }
 
-        private (bool isValid, string? error) IsValidEmail(string email)
+        public (bool isValid, string? error) IsValidEmail(string email)
         {
             if (String.IsNullOrWhiteSpace(email))
                 return (false, "Почта пуста");
@@ -26,7 +26,7 @@ namespace PractLibrary.Services
             return (true, null);
         }
 
-        private (bool isValid, string? error) IsValidPassword(string password)
+        public (bool isValid, string? error) IsValidPassword(string password)
         {
             if (String.IsNullOrWhiteSpace(password))
                 return (false, "Пароль пуст");
@@ -35,7 +35,7 @@ namespace PractLibrary.Services
             return (true, null);
         }
 
-        public (bool isValid, string? error) CheckUserDataValidationAsync(string login, string email, string phoneNumber, string? password = null)
+        public (bool isValid, string? error) CheckUserDataValidationAsync(string login, string email, string? password = null)
         {
             var loginValidation = IsValidLogin(login);
             if (!loginValidation.isValid)

@@ -4,31 +4,29 @@ using ReplicaLibrary.DTOs;
 
 namespace ReplicaLibrary.Services
 {
-    public class GroupService(
-        ReplicaDbContext replicaDbContext,
-        InterlocutorService interlocutorService
-        )
+    public class GroupService(ReplicaDbContext replicaDbContext)
     {
         public async Task<GroupDto> GetGroupAsync(Guid userId, Guid chatId)
         {
-            var onlineSince = DateTime.Now.AddMinutes(-1);
+            var onlineSince = DateTime.Now.AddMinutes(-1); //мб Utc
 
             var group = await replicaDbContext.Chats
-                .Where(c => c.UserChats
-                    .Any(uc => uc.UserId == userId
-                        && uc.LeftDateTime == null
-                        && uc.DeletedDateTime == null
-                        && uc.ClearedDateTime == null)
-                    && c.ChatId == chatId
-                    && c.ChatType.Name == "group")
+                .AsNoTracking()
+                .Where(c =>c.ChatId == chatId
+                    && c.ChatType.Name == "group"   
+                    && c.UserChats
+                        .Any(uc => uc.UserId == userId
+                            && uc.LeftDateTime == null
+                            && uc.DeletedDateTime == null
+                            && uc.ClearedDateTime == null))
                 .Select(c => new GroupDto
                 {
                     GroupId = c.GroupChats
                         .Select(g => g.GroupId)
-                        .FirstOrDefault(),
+                        .First(),
                     GroupName = c.GroupChats
                         .Select(f => f.Name)
-                        .FirstOrDefault()!,
+                        .First(),
                     MembersCount = c.UserChats
                         .Count(uc => uc.LeftDateTime == null
                             && uc.DeletedDateTime == null
@@ -41,33 +39,70 @@ namespace ReplicaLibrary.Services
                             && uc.User.LastActionDateTime >= onlineSince)
                 }).FirstOrDefaultAsync();
 
-            if (group == null)
-                throw new ArgumentNullException(nameof(group));
+            if (group is null)
+                throw new InvalidOperationException(nameof(group));
 
             return group;
         }
 
-        public async Task<GroupDetailsDto> GetGroupDetailsAsync(Guid groupId)
+        public async Task<GroupDetailsDto?> GetGroupDetailsAsync(Guid userId, Guid chatId)
         {
-            var groupDetails = await replicaDbContext.GroupChats
-                .Where(g => g.GroupId == groupId)
-                .Select(g => new GroupDetailsDto
+            var groupDetails = await replicaDbContext.Chats
+                .AsNoTracking()
+                .Where(c => c.ChatId == chatId
+                    && c.ChatType.Name == "group"
+                    && c.UserChats
+                        .Any(uc => uc.UserId == userId
+                            && uc.LeftDateTime == null
+                            && uc.DeletedDateTime == null
+                            && uc.ClearedDateTime == null))
+                .Select(c => new GroupDetailsDto
                 {
-                    GroupId = g.GroupId,
-                    Name = g.Name,
-                    GroupDescription = g.Description,
-                    MembersCount = g.Chat.UserChats
+                    GroupId = c.GroupChats
+                        .Select(g => g.GroupId)
+                        .First(),
+                    Name = c.GroupChats
+                        .Select(g => g.Name)
+                        .First(),
+                    GroupDescription = c.GroupChats
+                        .Select(g => g.Description)
+                        .FirstOrDefault(),
+                    MembersCount = c.UserChats
                         .Count(uc => uc.LeftDateTime == null
                             && uc.DeletedDateTime == null
                             && uc.ClearedDateTime == null),
                 }).FirstOrDefaultAsync();
 
-            if (groupDetails == null)
-                throw new ArgumentNullException(nameof(groupDetails));
+            if (groupDetails is null)
+                throw new InvalidOperationException(nameof(groupDetails));
 
-            groupDetails.GroupMembers = await interlocutorService.GetListInterlocutorByGroupId(groupDetails.GroupId);
+            groupDetails.GroupMembers = await GetListGroupMembersByChatId(userId, chatId);
 
             return groupDetails;
+        }
+
+        private async Task<List<GroupMemberDto>> GetListGroupMembersByChatId(Guid userId, Guid chatId)
+        {
+            var groupMembers = await replicaDbContext.UserChats
+                .AsNoTracking()
+                .Where(uc => uc.ChatId == chatId
+                    && uc.Chat.ChatType.Name == "group"
+                    && uc.LeftDateTime == null
+                    && uc.ClearedDateTime == null
+                    && uc.DeletedDateTime == null) //НЕ ОЧЕНЬ ПОНЯТНО НАПИСАЛ ПРО ЭТИ ДАТЫ. Left - выход, остальное пока странное какое-то
+                .Select(uc => new GroupMemberDto
+                {
+                    UserId = uc.UserId,
+                    RoleId = uc.Role.RoleId,
+                    RoleName = uc.Role.Name,
+                    Name = uc.User.Name,
+                    LastActionDateTime = uc.User.LastActionDateTime,
+                }).ToListAsync();
+
+            if (groupMembers is null)
+                throw new InvalidOperationException(nameof(groupMembers));
+
+            return groupMembers;
         }
     }
 }

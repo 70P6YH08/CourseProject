@@ -1,9 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ReplicaLibrary.Services
 {
@@ -12,36 +9,39 @@ namespace ReplicaLibrary.Services
         public async Task<List<ConversationDto>?> GetConversationListAsync(Guid userId)
         {
             var chats = await replicaDbContext.Chats
-                .Where(c => c.UserChats.Any(uc => uc.UserId == userId))
+                .Where(c => c.UserChats
+                    .Any(uc => uc.UserId == userId))
                 .Select(c => new ConversationDto
                 {
                     Id = c.ChatId,
                     ConversationTypeId = c.ChatTypeId,
-                    DisplayName = c.ChatType.Name == "private"
+                    Name = c.ChatType.Name == "private"
                         ? c.UserChats
                             .Where(uc => uc.UserId != userId)
-                            .Select(uc => uc.User.Name ?? uc.User.Login)
-                            .FirstOrDefault()
+                            .Select(uc => uc.User.Name)
+                            .First()
                         : c.GroupChats
-                            .Select(g => g.Name).FirstOrDefault(),
+                            .Select(g => g.Name)
+                            .First(),
                     LastMessageContent = c.ChatType.Name == "private"
                         ? c.Messages
                             .OrderByDescending(m => m.CreatedDateTime)
                             .Select(m => m.Content)
-                            .FirstOrDefault()
+                            .First()
                         : c.Messages
                             .OrderByDescending(m => m.CreatedDateTime)
-                            .Select(m => $"{m.Sender.Name}: {m.Content}")
-                            .FirstOrDefault(),
+                            .Select(m => $"{m.Sender.Name}: {m.Content}") // мб поменяю
+                            .First(),
                     LastMessageDateTime = c.Messages
                         .OrderByDescending(m => m.CreatedDateTime)
                         .Select(m => m.CreatedDateTime)
-                        .FirstOrDefault(),
+                        .First(),
                     UnreadMessageCount = c.Messages
                         .Count(m => m.SenderId != userId
                             && !m.UsersReadMessages
                                 .Any(r => r.UserId == userId))
                 }).ToListAsync();
+
             return chats;
         }
     }

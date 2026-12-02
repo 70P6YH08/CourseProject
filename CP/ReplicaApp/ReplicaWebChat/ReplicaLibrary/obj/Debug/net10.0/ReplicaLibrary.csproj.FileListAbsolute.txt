@@ -74,3 +74,11 @@ C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\Rep
 C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ref\ReplicaLibrary.dll
 C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.runtimeconfig.json
 C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.genruntimeconfig.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\8zqiwfj01v-{0}-8zwli1oscq-8zwli1oscq.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\04tqov9ev2-{0}-k19hkchufu-k19hkchufu.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\z2b2a4gy77-{0}-ezf1b973i7-ezf1b973i7.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\7re0jiotcf-{0}-gy70a5ck32-gy70a5ck32.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\x1bzgf6kf2-{0}-5mcvnrymfp-5mcvnrymfp.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\29h0gav93s-{0}-50ar23u4ms-50ar23u4ms.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\phfw6gnaz5-{0}-hwtjh4tgpx-hwtjh4tgpx.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\j22xiiszz8-{0}-exvd0tu7kd-exvd0tu7kd.gz

@@ -1,0 +1,26 @@
+.theme--bee {
+  --color-bg: #17160f;
+  --color-bg-elevated: #292719;
+  --color-surface: #403c25;
+  --color-surface-raised: #595234;
+  --color-surface-muted: #211f16;
+  --color-sidebar: #0d0c0a;
+  --color-sidebar-item: #1b1913;
+  --color-sidebar-item-hover: #302c1c;
+  --color-text: #f4eed6;
+  --color-text-muted: #c3b987;
+  --color-text-subtle: #92885b;
+  --color-border: #514a2b;
+  --color-border-strong: #81753b;
+  --color-accent: #d3b71a;
+  --color-accent-contrast: #17140a;
+  --color-accent-soft: #e7d77c;
+  --color-secondary: #d3b71a;
+  --color-message-out: #5a512b;
+  --color-message-in: #2a281d;
+  --color-input-bg: #302d1d;
+  --color-input-border: #81753b;
+  --color-button-secondary: #595132;
+  --auth-orb-primary: #d3b71a;
+  --auth-orb-secondary: #5c542d;
+}

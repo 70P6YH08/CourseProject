@@ -1,0 +1,27 @@
+/* Theme: retro-car. Palette sampled/approximated from the matching poster in пикчи.zip. */
+.theme--retro-car {
+  --color-bg: #172b3a;
+  --color-bg-elevated: #233d50;
+  --color-surface: #31566c;
+  --color-surface-raised: #426a80;
+  --color-surface-muted: #1d3445;
+  --color-sidebar: #111b24;
+  --color-sidebar-item: #1a2934;
+  --color-sidebar-item-hover: #293e4b;
+  --color-text: #f5e8e5;
+  --color-text-muted: #b9c5cc;
+  --color-text-subtle: #8499a5;
+  --color-border: #3e5b6d;
+  --color-border-strong: #66879a;
+  --color-accent: #e8aeb5;
+  --color-accent-contrast: #263b4a;
+  --color-accent-soft: #b9dce7;
+  --color-secondary: #e8aeb5;
+  --color-message-out: #45677c;
+  --color-message-in: #263b4a;
+  --color-input-bg: #20394d;
+  --color-input-border: #66879a;
+  --color-button-secondary: #526d7d;
+  --auth-orb-primary: #6092ad;
+  --auth-orb-secondary: #e8c3c7;
+}

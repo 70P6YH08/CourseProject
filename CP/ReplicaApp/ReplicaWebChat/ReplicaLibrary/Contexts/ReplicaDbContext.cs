@@ -35,17 +35,14 @@ public partial class ReplicaDbContext : DbContext
 
     public virtual DbSet<UsersReadMessage> UsersReadMessages { get; set; }
 
-//    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-//#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-//        => optionsBuilder.UseMySQL("Server=localhost;Port=3306;Database=replica_db;User=root;Password=;");
+    //    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+    //        => optionsBuilder.UseMySQL("Server=localhost;Port=3306;Database=replica_db;User=root;Password=;");
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
-    {
-        configurationBuilder
+        => configurationBuilder
             .Properties<Guid>()
             .HaveConversion<TypeConverter>();
-    }
-
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -218,10 +215,10 @@ public partial class ReplicaDbContext : DbContext
             entity.Property(e => e.RegistrationDateTime)
                 .HasColumnType("datetime")
                 .HasColumnName("registration_date_time");
-            entity.Property(e => e.Status)
-                .HasDefaultValueSql("'Inactive'")
-                .HasColumnType("enum('Active','Inactive')")
-                .HasColumnName("status");
+            entity.Property(e => e.Theme)
+                .HasDefaultValueSql("'base'")
+                .HasColumnType("enum('base','bee','childlike','forest','moon','red','urban','y2k')")
+                .HasColumnName("theme");
         });
 
         modelBuilder.Entity<UserChat>(entity =>
@@ -273,11 +270,11 @@ public partial class ReplicaDbContext : DbContext
 
         modelBuilder.Entity<UsersDeletedMessage>(entity =>
         {
-            entity.HasKey(e => new { e.UsersUserId, e.MessagesMessageId }).HasName("PRIMARY");
+            entity.HasKey(e => new { e.UsersUserId, e.MessageId }).HasName("PRIMARY");
 
             entity.ToTable("users_deleted_messages");
 
-            entity.HasIndex(e => e.MessagesMessageId, "fk_users_has_messages_messages1_idx");
+            entity.HasIndex(e => e.MessageId, "fk_users_has_messages_messages1_idx");
 
             entity.HasIndex(e => e.UsersUserId, "fk_users_has_messages_users1_idx");
 
@@ -285,16 +282,16 @@ public partial class ReplicaDbContext : DbContext
                 .HasMaxLength(16)
                 .IsFixedLength()
                 .HasColumnName("users_user_id");
-            entity.Property(e => e.MessagesMessageId)
+            entity.Property(e => e.MessageId)
                 .HasMaxLength(16)
                 .IsFixedLength()
-                .HasColumnName("messages_message_id");
+                .HasColumnName("message_id");
             entity.Property(e => e.DeletedDateTime)
                 .HasColumnType("datetime")
                 .HasColumnName("deleted_date_time");
 
-            entity.HasOne(d => d.MessagesMessage).WithMany(p => p.UsersDeletedMessages)
-                .HasForeignKey(d => d.MessagesMessageId)
+            entity.HasOne(d => d.Message).WithMany(p => p.UsersDeletedMessages)
+                .HasForeignKey(d => d.MessageId)
                 .HasConstraintName("fk_users_has_messages_messages1");
 
             entity.HasOne(d => d.UsersUser).WithMany(p => p.UsersDeletedMessages)

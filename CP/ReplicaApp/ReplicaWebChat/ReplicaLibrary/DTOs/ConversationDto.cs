@@ -9,7 +9,7 @@ namespace ReplicaLibrary.DTOs
     {
         public Guid Id { get; set; }
         public sbyte ConversationTypeId { get; set; }
-        public string? DisplayName { get; set; }
+        public string? Name { get; set; }
         public string? LastMessageContent { get; set; } = null!;
         public DateTime LastMessageDateTime { get; set; }
         public int UnreadMessageCount { get; set; }
