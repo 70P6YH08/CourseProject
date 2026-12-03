@@ -3,10 +3,11 @@ using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
 using MimeKit;
 using ReplicaLibrary.Options;
+using ReplicaLibrary.Services.Interfaces;
 using ReplicaLibrary.Validators;
 using System.Security.Cryptography;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Implementations
 {
     public class EmailService(
         IDataValidator dataValidator,
@@ -15,7 +16,7 @@ namespace ReplicaLibrary.Services
         ) : IEmailService
     {
         private readonly SmtpOptions _smtpOptions = smtpOptions.Value;
-        public async Task SendCodeToMailAsync(string mail, string code)
+        public async Task SendCodeToMailAsync(string mail, string code, string subject)
         {
             var emailValidation = dataValidator.IsValidEmail(mail);
             if (!emailValidation.isValid)
@@ -25,7 +26,7 @@ namespace ReplicaLibrary.Services
             message.From.Add(new MailboxAddress("Реплика", _smtpOptions.SenderAddress));
             message.To.Add(new MailboxAddress("Получатель", mail));
 
-            message.Subject = "Код";
+            message.Subject = subject;
 
             var messageBody = new BodyBuilder
             {

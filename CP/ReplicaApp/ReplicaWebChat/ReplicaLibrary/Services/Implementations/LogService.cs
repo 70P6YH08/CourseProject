@@ -1,9 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
+using ReplicaLibrary.Services.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Implementations
 {
     public class LogService(ILogger<LogService> logService) : ILogService
     {

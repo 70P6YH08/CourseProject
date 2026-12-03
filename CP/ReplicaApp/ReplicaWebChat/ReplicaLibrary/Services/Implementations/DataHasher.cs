@@ -1,10 +1,6 @@
-﻿using ReplicaLibrary.Services;
-using System;
-using System.Collections.Generic;
-using System.Security;
-using System.Text;
+﻿using ReplicaLibrary.Services.Interfaces;
 
-namespace ReplicaLibrary.Validators
+namespace ReplicaLibrary.Services.Implementations
 {
     public class DataHasher : IDataHasher
     {

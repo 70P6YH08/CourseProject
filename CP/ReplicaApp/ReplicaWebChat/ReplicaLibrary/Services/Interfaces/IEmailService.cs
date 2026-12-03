@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Interfaces
 {
     public interface IEmailService
     {
-        Task SendCodeToMailAsync(string mail, string code);
+        Task SendCodeToMailAsync(string mail, string code, string subject);
     }
 }

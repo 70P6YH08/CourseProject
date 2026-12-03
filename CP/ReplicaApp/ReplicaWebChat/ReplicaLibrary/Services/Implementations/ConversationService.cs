@@ -2,7 +2,7 @@
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Implementations
 {
     public class ConversationService(ReplicaDbContext replicaDbContext)
     {

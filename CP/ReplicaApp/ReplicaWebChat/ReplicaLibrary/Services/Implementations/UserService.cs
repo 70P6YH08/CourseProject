@@ -2,10 +2,9 @@
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
 using ReplicaLibrary.Models;
-using System.Security;
-using ReplicaLibrary.Validators;
+using ReplicaLibrary.Services.Interfaces;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Implementations
 {
     public class UserService(
         ReplicaDbContext replicaDbContext,
@@ -13,9 +12,37 @@ namespace ReplicaLibrary.Services
         )
     {
 
+        public async Task<bool> IsAvailableLoginAsync(string login, Guid? userId = null)
+            => !await replicaDbContext.Users
+                    .AsNoTracking()
+                    .AnyAsync(u => u.Login == login && (userId == null || u.UserId != userId))
+                        ? true
+                        : false;
+
+        public async Task<bool> IsAvailableEmailAsync(string email, Guid? userId = null)
+            => !await replicaDbContext.Users
+                    .AsNoTracking()
+                    .AnyAsync(u => u.Email == email && (userId == null || u.UserId != userId))
+                        ? true
+                        : false;
+
+        public async Task CreateUserAsync(CreateUserDto createUserDto)
+        {
+            await replicaDbContext.AddAsync(new User
+            {
+                Name = createUserDto.Name,
+                Login = createUserDto.Login,
+                Email = createUserDto.Email,
+                PasswordHash = createUserDto.PasswordHash,
+                BirthdayDate = createUserDto.BirthdayDate,
+            });
+            await replicaDbContext.SaveChangesAsync();
+        }
+
         public async Task<AuthorizationDto?> GetAuthorizationUserData(string login, string password)
         {
             var user = await replicaDbContext.Users
+                .AsNoTracking()
                 .Where(u => u.Login == login)
                 .Select(u => new AuthorizationDto
                 {
@@ -30,7 +57,6 @@ namespace ReplicaLibrary.Services
             return user;
         }
 
-
         public async Task<List<SearchUserDto>?> SearchUsersAsync(string? search) // ХЗ ПОКА ЧТО
             => await replicaDbContext.Users
                 .Where(u => u.Login.Contains(search ?? "", StringComparison.CurrentCultureIgnoreCase)
@@ -42,7 +68,7 @@ namespace ReplicaLibrary.Services
                     Login = u.Login
                 }).ToListAsync();
 
-        public async Task<CurrentUserDto> GetCurrentUserAsync(Guid userId)
+        public async Task<CurrentUserDto> GetCurrentUserByIdAsync(Guid userId)
         {
             var user = await replicaDbContext.Users
                 .AsNoTracking()
@@ -70,7 +96,7 @@ namespace ReplicaLibrary.Services
                 .Where(u => u.UserId == userId)
                 .FirstOrDefaultAsync();
 
-            if(user is null)
+            if (user is null)
                 return (false, "Пользователь не найден");
 
             replicaDbContext.Remove(user);

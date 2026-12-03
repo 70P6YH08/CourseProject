@@ -35,12 +35,12 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/gorbu/Desktop/All/collage/4year1semestr/CourseProject/CP/ReplicaApp/ReplicaWebChat/ReplicaLibrary/Components/Pages/ChatsPage.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDaGF0c1BhZ2UucmF6b3I=
+[C:/Users/gorbu/Desktop/All/collage/4year1semestr/CourseProject/CP/ReplicaApp/ReplicaWebChat/ReplicaLibrary/Components/Pages/ChatMessagesPage.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDaGF0TWVzc2FnZXNQYWdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/gorbu/Desktop/All/collage/4year1semestr/CourseProject/CP/ReplicaApp/ReplicaWebChat/ReplicaLibrary/Components/Pages/MessagesPage.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xNZXNzYWdlc1BhZ2UucmF6b3I=
+[C:/Users/gorbu/Desktop/All/collage/4year1semestr/CourseProject/CP/ReplicaApp/ReplicaWebChat/ReplicaLibrary/Components/Pages/ChatsListPage.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDaGF0c0xpc3RQYWdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/gorbu/Desktop/All/collage/4year1semestr/CourseProject/CP/ReplicaApp/ReplicaWebChat/ReplicaLibrary/Components/Pages/UserDataPage.razor]

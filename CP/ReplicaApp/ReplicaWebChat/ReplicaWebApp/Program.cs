@@ -18,14 +18,16 @@ builder.Services.Configure<SmtpOptions>(smtp);
 
 builder.Services.AddMemoryCache();
 
-builder.Services.AddAuthorization();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        options.LoginPath = "/Login";
         options.ExpireTimeSpan = TimeSpan.FromDays(7);
         options.SlidingExpiration = true;
         options.AccessDeniedPath = "/Forbidden/";
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     });
+builder.Services.AddAuthorization();
 
 //builder.Services.AddSingleton<>();
 

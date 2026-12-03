@@ -1,0 +1,12 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ReplicaLibrary.Services.Interfaces
+{
+    public interface ICodeService
+    {
+        bool IsCorrectCode(string codeKey, string code);
+        string GenerateAndCachingCode(string codeKey);
+    }
+}

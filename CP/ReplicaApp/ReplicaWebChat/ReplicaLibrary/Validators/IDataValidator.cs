@@ -10,6 +10,6 @@ namespace ReplicaLibrary.Validators
         (bool isValid, string? error) IsValidLogin(string login);
         (bool isValid, string? error) IsValidEmail(string email);
         (bool isValid, string? error) IsValidPassword(string password);
-        (bool isValid, string? error) CheckUserDataValidationAsync(string login, string email, string? password = null);
+        //(bool isValid, string? error) CheckUserDataValidationAsync(string login, string email, string? password = null);
     }
 }

@@ -31,28 +31,28 @@ namespace ReplicaLibrary.Validators
             if (String.IsNullOrWhiteSpace(password))
                 return (false, "Пароль пуст");
             if (!Regex.IsMatch(password, _passwordRegex))
-                return (false, "Неверный формат пароля");
+                return (false, "Ненадёжный пароль");
             return (true, null);
         }
 
-        public (bool isValid, string? error) CheckUserDataValidationAsync(string login, string email, string? password = null)
-        {
-            var loginValidation = IsValidLogin(login);
-            if (!loginValidation.isValid)
-                return loginValidation;
+        //public (bool isValid, string? error) CheckUserDataValidationAsync(string login, string email, string? password = null)
+        //{
+        //    var loginValidation = IsValidLogin(login);
+        //    if (!loginValidation.isValid)
+        //        return loginValidation;
 
-            var emailValidation = IsValidEmail(email);
-            if (!emailValidation.isValid)
-                return emailValidation;
+        //    var emailValidation = IsValidEmail(email);
+        //    if (!emailValidation.isValid)
+        //        return emailValidation;
 
-            if (password != null)
-            {
-                var passwordValidation = IsValidPassword(password);
-                if (!passwordValidation.isValid)
-                    return passwordValidation;
-            }
+        //    if (password != null)
+        //    {
+        //        var passwordValidation = IsValidPassword(password);
+        //        if (!passwordValidation.isValid)
+        //            return passwordValidation;
+        //    }
 
-            return (true, null);
-        }
+        //    return (true, null);
+        //}
     }
 }

@@ -1,6 +1,6 @@
 namespace ReplicaLibrary.Components.Pages
 {
-    public partial class ChatsPage
+    public partial class UserDataPage
     {
     }
 }

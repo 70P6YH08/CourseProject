@@ -2,8 +2,9 @@
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
 using ReplicaLibrary.Models;
+using ReplicaLibrary.Services.Interfaces;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Implementations
 {
     public class ChatService(
         ReplicaDbContext replicaDbContext,

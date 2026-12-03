@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReplicaLibrary.Services
+namespace ReplicaLibrary.Services.Interfaces
 {
     public interface IDataHasher
     {
