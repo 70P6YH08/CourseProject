@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReplicaWebApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dfcea25cd9cdab476abf3d84823359ea991d130e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbce57eeb943e4ec64c1ee2a4bc947032cf8872e")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReplicaWebApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReplicaWebApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

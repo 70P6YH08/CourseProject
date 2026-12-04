@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Create;
 using ReplicaLibrary.Models;
 using ReplicaLibrary.Services.Interfaces;
 
@@ -11,7 +12,6 @@ namespace ReplicaLibrary.Services.Implementations
         IDataHasher dataHasher
         )
     {
-
         public async Task<bool> IsAvailableLoginAsync(string login, Guid? userId = null)
             => !await replicaDbContext.Users
                     .AsNoTracking()
@@ -30,11 +30,13 @@ namespace ReplicaLibrary.Services.Implementations
         {
             await replicaDbContext.AddAsync(new User
             {
+                UserId = createUserDto.UserId, //Guid.NewGuid(),
                 Name = createUserDto.Name,
                 Login = createUserDto.Login,
                 Email = createUserDto.Email,
                 PasswordHash = createUserDto.PasswordHash,
                 BirthdayDate = createUserDto.BirthdayDate,
+                RegistrationDateTime = createUserDto.RegistrationDateTime, //может поменяю
             });
             await replicaDbContext.SaveChangesAsync();
         }
@@ -133,7 +135,7 @@ namespace ReplicaLibrary.Services.Implementations
                 throw new InvalidOperationException(nameof(user));
 
             if (!dataHasher.IsValidData(oldPassword, user.PasswordHash)) // НЕПРАВИЛЬНЫЙ МЕТОД ! ! ! ! !
-                throw new Exception("Пароли не совпадают");
+                throw new InvalidOperationException("Пароли не совпадают");
 
             var newPasswordHash = dataHasher.GetDataHash(newPassword);
 

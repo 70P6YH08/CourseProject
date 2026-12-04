@@ -1,6 +1,7 @@
-﻿using System.Text.RegularExpressions;
+﻿using ReplicaLibrary.Services.Interfaces;
+using System.Text.RegularExpressions;
 
-namespace ReplicaLibrary.Validators
+namespace ReplicaLibrary.Services.Implementations
 {
     public class DataValidator : IDataValidator
     {

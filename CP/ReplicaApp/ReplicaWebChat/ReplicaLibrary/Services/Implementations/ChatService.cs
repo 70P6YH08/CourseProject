@@ -1,8 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Create;
+using ReplicaLibrary.DTOs.Read;
 using ReplicaLibrary.Models;
-using ReplicaLibrary.Services.Interfaces;
 
 namespace ReplicaLibrary.Services.Implementations
 {
@@ -77,8 +78,7 @@ namespace ReplicaLibrary.Services.Implementations
             if(chat is null)
                 throw new InvalidOperationException($"Cannot delete chat");
 
-
-
+            //
 
             replicaDbContext.Update(chat);
             await replicaDbContext.SaveChangesAsync();
@@ -98,6 +98,21 @@ namespace ReplicaLibrary.Services.Implementations
                 throw new InvalidOperationException($"Cannot delete chat");
 
             replicaDbContext.Remove(chat);
+            await replicaDbContext.SaveChangesAsync();
+        }
+
+        public async Task CreatePrivateChatAsync(CreatePrivateChatDto createPrivateChatDto)
+        {
+            await replicaDbContext.AddAsync(new User //вызов поменяю мб
+            {
+                UserId = createPrivateChatDto.ChatId, //Guid.NewGuid(),
+                //Name = createUserDto.Name,
+                //Login = createUserDto.Login,
+                //Email = createUserDto.Email,
+                //PasswordHash = createUserDto.PasswordHash,
+                //BirthdayDate = createUserDto.BirthdayDate,
+                //RegistrationDateTime = createUserDto.RegistrationDateTime, //может поменяю
+            });
             await replicaDbContext.SaveChangesAsync();
         }
     }

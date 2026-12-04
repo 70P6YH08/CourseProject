@@ -1,4 +1,4 @@
-﻿namespace ReplicaLibrary.DTOs
+﻿namespace ReplicaLibrary.DTOs.Read
 {
     public class GroupDetailsDto
     {

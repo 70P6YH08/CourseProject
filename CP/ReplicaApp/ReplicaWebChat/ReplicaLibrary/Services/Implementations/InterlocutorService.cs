@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
-using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Read;
 
-namespace ReplicaLibrary.Services.Interfaces
+namespace ReplicaLibrary.Services.Implementations
 {
     public class InterlocutorService(ReplicaDbContext replicaDbContext)
     {

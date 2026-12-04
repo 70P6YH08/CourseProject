@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReplicaLibrary.DTOs
+namespace ReplicaLibrary.DTOs.Read
 {
     public class InterlocutorDto
     {

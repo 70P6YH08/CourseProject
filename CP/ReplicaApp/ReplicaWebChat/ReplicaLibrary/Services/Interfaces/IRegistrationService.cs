@@ -1,4 +1,4 @@
-﻿using ReplicaLibrary.DTOs;
+﻿using ReplicaLibrary.DTOs.Create;
 
 namespace ReplicaLibrary.Services.Interfaces
 {

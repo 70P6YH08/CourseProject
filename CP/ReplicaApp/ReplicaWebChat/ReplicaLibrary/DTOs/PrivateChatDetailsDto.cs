@@ -1,4 +1,6 @@
-﻿namespace ReplicaLibrary.DTOs
+﻿using ReplicaLibrary.DTOs.Read;
+
+namespace ReplicaLibrary.DTOs
 {
     public class PrivateChatDetailsDto
     {

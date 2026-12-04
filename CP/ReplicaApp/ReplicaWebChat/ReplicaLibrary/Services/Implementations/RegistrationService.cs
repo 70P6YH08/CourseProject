@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
-using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Create;
 using ReplicaLibrary.Services.Interfaces;
 
 namespace ReplicaLibrary.Services.Implementations

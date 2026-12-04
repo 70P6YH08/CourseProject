@@ -1,6 +1,6 @@
 ﻿using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Create;
 using ReplicaLibrary.Services.Interfaces;
-using ReplicaLibrary.Validators;
 
 namespace ReplicaLibrary.Services.Implementations
 {

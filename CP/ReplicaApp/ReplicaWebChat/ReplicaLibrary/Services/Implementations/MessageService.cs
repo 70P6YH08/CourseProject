@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
 using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Read;
+using ReplicaLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -63,6 +65,32 @@ namespace ReplicaLibrary.Services.Implementations
                 .ToListAsync();
 
             return messages;
+        }
+
+        public async Task DeleteMessageByIdAsync(Guid messageId)
+        {
+            var message = await replicaDbContext.Messages
+                .FirstAsync(m => m.MessageId == messageId);
+
+            if (message is null)
+                throw new InvalidOperationException($"Cannot delete message");
+
+            replicaDbContext.Messages.Remove(message);
+            await replicaDbContext.SaveChangesAsync();
+        }
+
+        public async Task DeleteMessageForMyselfByIdAsync(Guid messageId)
+        {
+            var message = await replicaDbContext.Messages
+                .FirstAsync(m => m.MessageId == messageId);
+
+            if (message is null)
+                throw new InvalidOperationException($"Cannot delete message");
+
+            //
+
+            replicaDbContext.Update(message);
+            await replicaDbContext.SaveChangesAsync();
         }
     }
 }
