@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
-using ReplicaLibrary.DTOs;
+using ReplicaLibrary.DTOs.Read;
 using ReplicaLibrary.Services.Interfaces;
 using System.Security.Cryptography;
 
@@ -67,10 +67,13 @@ namespace ReplicaLibrary.Services.Implementations
                         codeEntity.ExpiresDateTime);
                     return false;
                 }
-
-                memoryCache.Remove(codeKey);
                 return true;
             }
+        }
+
+        public void RemoveCode(string codeKey)
+        {
+            memoryCache.Remove(codeKey);
         }
     }
 }

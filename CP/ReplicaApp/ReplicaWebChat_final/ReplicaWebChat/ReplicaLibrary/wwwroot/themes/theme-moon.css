@@ -1,0 +1,26 @@
+.theme--moon {
+    --color-bg: #171711;
+    --color-bg-elevated: #28271f;
+    --color-surface: #3b392d;
+    --color-surface-raised: #514c39;
+    --color-surface-muted: #211f19;
+    --color-sidebar: #0e100f;
+    --color-sidebar-item: #1b1c18;
+    --color-sidebar-item-hover: #2a2a21;
+    --color-text: #eee7d6;
+    --color-text-muted: #b8b09a;
+    --color-text-subtle: #89816c;
+    --color-border: #4b4838;
+    --color-border-strong: #746c51;
+    --color-accent: #b2a06b;
+    --color-accent-contrast: #17150e;
+    --color-accent-soft: #d9c99d;
+    --color-secondary: #d8c49b;
+    --color-message-out: #4b4938;
+    --color-message-in: #29281f;
+    --color-input-bg: #302e23;
+    --color-input-border: #746c51;
+    --color-button-secondary: #55503d;
+    --auth-orb-primary: #4e4633;
+    --auth-orb-secondary: #d9c99d;
+}

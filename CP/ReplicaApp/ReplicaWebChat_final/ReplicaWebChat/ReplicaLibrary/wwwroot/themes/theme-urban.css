@@ -1,0 +1,27 @@
+.theme--urban {
+    --color-bg: #171719;
+    --color-bg-elevated: #252526;
+    --color-surface: #343436;
+    --color-surface-raised: #48484a;
+    --color-surface-muted: #202021;
+    --color-sidebar: #101011;
+    --color-sidebar-item: #1b1b1c;
+    --color-sidebar-item-hover: #2b2b2c;
+    --color-text: #f1eeee;
+    --color-text-muted: #b7b2b2;
+    --color-text-subtle: #858080;
+    --color-border: #494646;
+    --color-border-strong: #777070;
+    --color-accent: #c77d7d;
+    --color-accent-contrast: #1a1111;
+    --color-accent-soft: #e7d8d5;
+    --color-secondary: #d38b8b;
+    --color-danger: #ee7378;
+    --color-message-out: #574044;
+    --color-message-in: #29292a;
+    --color-input-bg: #29292b;
+    --color-input-border: #6c5555;
+    --color-button-secondary: #51494a;
+    --auth-orb-primary: #a85e60;
+    --auth-orb-secondary: #d7d4d1;
+}

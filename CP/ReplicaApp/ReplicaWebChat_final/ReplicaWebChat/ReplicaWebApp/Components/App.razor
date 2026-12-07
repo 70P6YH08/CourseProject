@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>Реплика</title>
+    <link rel="icon" href="/_content/ReplicaLibrary/logo.png" />
+    <link rel="stylesheet" href="/_content/ReplicaLibrary/base.css" />
+    @foreach (var theme in ReplicaLibrary.Appearance.Appearance.Themes.Keys.Where(x => x != "base"))
+    {
+        <link rel="stylesheet" href="@($"/_content/ReplicaLibrary/themes/theme-{theme}.css")" />
+    }
+    <link rel="stylesheet" href="@Assets["ReplicaWebApp.styles.css"]" />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/replica.js"></script>
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <ReconnectModal />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

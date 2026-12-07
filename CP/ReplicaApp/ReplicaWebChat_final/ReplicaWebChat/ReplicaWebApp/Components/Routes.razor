@@ -1,0 +1,8 @@
+@using Microsoft.AspNetCore.Components.Authorization
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="page">
+        <AuthorizeRouteView RouteData="page" DefaultLayout="typeof(Layout.MainLayout)">
+            <NotAuthorized><a href="/login">Войти в Реплику</a></NotAuthorized>
+        </AuthorizeRouteView>
+    </Found>
+</Router>

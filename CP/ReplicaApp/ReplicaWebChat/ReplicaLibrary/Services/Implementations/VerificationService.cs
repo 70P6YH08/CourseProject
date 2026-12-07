@@ -1,5 +1,5 @@
-﻿using ReplicaLibrary.DTOs;
-using ReplicaLibrary.DTOs.Create;
+﻿using ReplicaLibrary.DTOs.Create;
+using ReplicaLibrary.DTOs.Read;
 using ReplicaLibrary.Services.Interfaces;
 
 namespace ReplicaLibrary.Services.Implementations
@@ -10,21 +10,31 @@ namespace ReplicaLibrary.Services.Implementations
         IEmailService emailService,
         IDataValidator dataValidator,
         IRegistrationService registrationService,
-        IAuthorizationService authorizationService,
-        UserService userService
+        IAuthService authorizationService,
+        IUserService userService
         ) : IVerificationService
     {
         public async Task ConfirmRegistrationCodeAsync(string email, string code)
         {
-            var codeKey = RegistrationCodeKey(email);
+            var normalizedEmail = email.Trim();
+
+            var codeKey = RegistrationCodeKey(normalizedEmail);
             var correctCode = codeService.IsCorrectCode(codeKey, code);
             if (!correctCode)
                 throw new InvalidOperationException("Неверный код");
 
-            var user = registrationService.GetPreliminaryRegistrationUser(email);
-            await userService.CreateUserAsync(user);
-            registrationService.RemovePreliminarySession(email);
+            var user = registrationService.GetPreliminaryRegistrationUser(normalizedEmail);
 
+            if (!await userService.IsAvailableLoginAsync(user.Login))
+                throw new InvalidOperationException("Такой логин уже занят");
+
+            if (!await userService.IsAvailableEmailAsync(user.Email))
+                throw new InvalidOperationException("Такая почта уже занята");
+
+            await userService.CreateUserAsync(user);
+
+            registrationService.RemovePreliminarySession(normalizedEmail);
+            codeService.RemoveCode(codeKey);
         }
 
         public async Task<CurrentUserDto> ConfirmAuthorizationCodeAsync(Guid preliminaryId, string code)
@@ -37,22 +47,24 @@ namespace ReplicaLibrary.Services.Implementations
             if (!correctCode)
                 throw new InvalidOperationException("Неверный код");
 
-            authorizationService.RemovePreliminarySession(preliminaryId);
 
             var user = await userService.GetCurrentUserByIdAsync(userId);
+
             if (user is null)
                 throw new InvalidOperationException("Учётная запись пользователя не найдена");
+
+            authorizationService.RemovePreliminarySession(preliminaryId);
+            codeService.RemoveCode(codeKey);
 
             return user;
         }
 
         public async Task<Guid> SendAuthorizationCodeAsync(string login, string password)
         {
-            var user = await userService.GetAuthorizationUserData(login, password);
+            var user = await userService.GetAuthorizationUserDataAsync(login, password);
 
             if (user is null)
                 throw new InvalidOperationException("Неверный логин или пароль");
-
 
             var preliminaryId = authorizationService.SavePreliminaryAuthorization(user.UserId);
 
@@ -65,11 +77,14 @@ namespace ReplicaLibrary.Services.Implementations
 
         public async Task SendRegistrationCodeAsync(PreliminaryRegistrationUserDto preliminaryRegistrationUserDto)
         {
-            var loginValidation = dataValidator.IsValidLogin(preliminaryRegistrationUserDto.Login);
+            var login = preliminaryRegistrationUserDto.Login.Trim();
+            var email = preliminaryRegistrationUserDto.Email.Trim();
+
+            var loginValidation = dataValidator.IsValidLogin(login);
             if (!loginValidation.isValid)
                 throw new InvalidOperationException(loginValidation.error);
 
-            var emailValidation = dataValidator.IsValidEmail(preliminaryRegistrationUserDto.Email);
+            var emailValidation = dataValidator.IsValidEmail(email);
             if (!emailValidation.isValid)
                 throw new InvalidOperationException(emailValidation.error);
 
@@ -77,19 +92,19 @@ namespace ReplicaLibrary.Services.Implementations
             if (!passwordValidation.isValid)
                 throw new InvalidOperationException(passwordValidation.error);
 
-            if (await userService.IsAvailableLoginAsync(preliminaryRegistrationUserDto.Login))
+            if (!await userService.IsAvailableLoginAsync(preliminaryRegistrationUserDto.Login))
                 throw new InvalidOperationException("Такой логин занят");
 
-            if (await userService.IsAvailableEmailAsync(preliminaryRegistrationUserDto.Email))
+            if (!await userService.IsAvailableEmailAsync(preliminaryRegistrationUserDto.Email))
                 throw new InvalidOperationException("Такая почта занята");
 
             //возможно сделаю общий интерфейс для валидации
 
             var user = new CreateUserDto
             {
-                Name = preliminaryRegistrationUserDto.Name,
-                Login = preliminaryRegistrationUserDto.Login,
-                Email = preliminaryRegistrationUserDto.Email,
+                Name = preliminaryRegistrationUserDto.Name.Trim(),
+                Login = login,
+                Email = email,
                 PasswordHash = dataHasher.GetDataHash(preliminaryRegistrationUserDto.Password),
                 BirthdayDate = preliminaryRegistrationUserDto.BirthdayDate,
             };

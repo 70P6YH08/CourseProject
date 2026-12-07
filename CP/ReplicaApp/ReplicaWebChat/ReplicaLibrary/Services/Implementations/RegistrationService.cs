@@ -14,7 +14,7 @@ namespace ReplicaLibrary.Services.Implementations
             if (!memoryCache.TryGetValue($"{_cachePrefix}{email}",
                 out CreateUserDto? createUserDto)
                 || createUserDto == null)
-                throw new InvalidOperationException();
+                throw new InvalidOperationException("Данные предварительной регистрации не найдены");
 
             return createUserDto;
         }

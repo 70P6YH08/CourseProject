@@ -7,9 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Validators\**" />
     <Compile Remove="wwwroot\styles\**" />
+    <Content Remove="Validators\**" />
     <Content Remove="wwwroot\styles\**" />
+    <EmbeddedResource Remove="Validators\**" />
     <EmbeddedResource Remove="wwwroot\styles\**" />
+    <None Remove="Validators\**" />
     <None Remove="wwwroot\styles\**" />
   </ItemGroup>
 
@@ -31,10 +35,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Validators\" />
   </ItemGroup>
 
 </Project>

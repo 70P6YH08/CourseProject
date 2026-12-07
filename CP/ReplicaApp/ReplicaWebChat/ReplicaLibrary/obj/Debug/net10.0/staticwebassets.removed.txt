@@ -1,8 +1,0 @@
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\base.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-forest.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-red.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-urban.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-bee.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-moon.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-childlike.css
-C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat\ReplicaLibrary\wwwroot\themes\theme-y2k.css

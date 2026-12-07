@@ -1,0 +1,24 @@
+[
+  {
+    "ContainingType": "ReplicaWebApp.AccountEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapAccount\u003Eb__1_0",
+    "RelativePath": "account/{action}",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "action",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

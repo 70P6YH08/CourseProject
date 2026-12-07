@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
-using ReplicaLibrary.DTOs;
 using ReplicaLibrary.DTOs.Create;
+using ReplicaLibrary.DTOs.Read;
+using ReplicaLibrary.DTOs.Update;
 using ReplicaLibrary.Models;
 using ReplicaLibrary.Services.Interfaces;
 
@@ -10,42 +11,43 @@ namespace ReplicaLibrary.Services.Implementations
     public class UserService(
         ReplicaDbContext replicaDbContext,
         IDataHasher dataHasher
-        )
+        ) : IUserService
     {
         public async Task<bool> IsAvailableLoginAsync(string login, Guid? userId = null)
             => !await replicaDbContext.Users
                     .AsNoTracking()
-                    .AnyAsync(u => u.Login == login && (userId == null || u.UserId != userId))
-                        ? true
-                        : false;
+                    .AnyAsync(u => u.Login == login
+                        && (userId == null || u.UserId != userId));
 
         public async Task<bool> IsAvailableEmailAsync(string email, Guid? userId = null)
             => !await replicaDbContext.Users
                     .AsNoTracking()
-                    .AnyAsync(u => u.Email == email && (userId == null || u.UserId != userId))
-                        ? true
-                        : false;
+                    .AnyAsync(u => u.Email == email
+                        && (userId == null || u.UserId != userId));
 
         public async Task CreateUserAsync(CreateUserDto createUserDto)
         {
-            await replicaDbContext.AddAsync(new User
+            var user = new User
             {
-                UserId = createUserDto.UserId, //Guid.NewGuid(),
+                UserId = Guid.NewGuid(),
                 Name = createUserDto.Name,
                 Login = createUserDto.Login,
                 Email = createUserDto.Email,
                 PasswordHash = createUserDto.PasswordHash,
                 BirthdayDate = createUserDto.BirthdayDate,
-                RegistrationDateTime = createUserDto.RegistrationDateTime, //может поменяю
-            });
+                RegistrationDateTime = DateTime.UtcNow
+            };
+
+            await replicaDbContext.AddAsync(user);
             await replicaDbContext.SaveChangesAsync();
         }
 
-        public async Task<AuthorizationDto?> GetAuthorizationUserData(string login, string password)
+        public async Task<AuthorizationDto?> GetAuthorizationUserDataAsync(string login, string password)
         {
             var user = await replicaDbContext.Users
                 .AsNoTracking()
-                .Where(u => u.Login == login)
+                .Where(u => u.Login == login
+                    && u.DeletedDateTime == null)
                 .Select(u => new AuthorizationDto
                 {
                     UserId = u.UserId,
@@ -59,29 +61,39 @@ namespace ReplicaLibrary.Services.Implementations
             return user;
         }
 
-        public async Task<List<SearchUserDto>?> SearchUsersAsync(string? search) // ХЗ ПОКА ЧТО
-            => await replicaDbContext.Users
-                .Where(u => u.Login.Contains(search ?? "", StringComparison.CurrentCultureIgnoreCase)
-                    || u.Name.Contains(search ?? "", StringComparison.CurrentCultureIgnoreCase))
+        public async Task<List<SearchUserDto>?> SearchUsersAsync(string? search)
+        {
+            if (string.IsNullOrWhiteSpace(search))
+                return new List<SearchUserDto>();
+
+            search = search.Trim().ToLower();
+
+            return await replicaDbContext.Users
+                .AsNoTracking()
+                .Where(u => u.DeletedDateTime == null
+                    && (u.Login.ToLower().Contains(search)
+                        || u.Name.ToLower().Contains(search)))
                 .Select(u => new SearchUserDto
                 {
                     UserId = u.UserId,
                     Name = u.Name,
                     Login = u.Login
                 }).ToListAsync();
+        }
 
         public async Task<CurrentUserDto> GetCurrentUserByIdAsync(Guid userId)
         {
             var user = await replicaDbContext.Users
                 .AsNoTracking()
-                .Where(u => u.UserId == userId)
+                .Where(u => u.UserId == userId
+                    && u.DeletedDateTime == null)
                 .Select(u => new CurrentUserDto
                 {
-                    UserId = userId,
+                    UserId = u.UserId,
                     Login = u.Login,
                     Name = u.Name,
-                    ProfileDescription = u.ProfileDescription,
                     Email = u.Email,
+                    ProfileDescription = u.ProfileDescription,
                     BirthdayDate = u.BirthdayDate,
                     LastActionDateTime = u.LastActionDateTime,
                 }).FirstOrDefaultAsync();
@@ -92,28 +104,36 @@ namespace ReplicaLibrary.Services.Implementations
             return user;
         }
 
-        public async Task<(bool isSeccess, string? message)> DeleteUserAsync(Guid userId)
+        public async Task DeleteUserAsync(Guid userId)
         {
             var user = await replicaDbContext.Users
-                .Where(u => u.UserId == userId)
-                .FirstOrDefaultAsync();
+                .FirstOrDefaultAsync(u => u.UserId == userId);
 
             if (user is null)
-                return (false, "Пользователь не найден");
+                throw new InvalidOperationException("Такой пользователь не найден");
 
-            replicaDbContext.Remove(user);
+            user.DeletedDateTime = DateTime.UtcNow;
             await replicaDbContext.SaveChangesAsync();
-            return (true, null);
         }
 
-        public async Task<(bool isSeccess, string? message)> UpdateUserInfoAsync(UpdateUserDto updateUserDto)
+        public async Task UpdateUserInfoAsync(UpdateUserDto updateUserDto)
         {
             var user = await replicaDbContext.Users
-                .Where(u => u.UserId == updateUserDto.UserId)
-                .FirstOrDefaultAsync();
+                .FirstOrDefaultAsync(u => u.UserId == updateUserDto.UserId
+                    && u.DeletedDateTime == null);
 
             if (user is null)
-                return (false, "Пользователь не найден");
+                throw new InvalidOperationException("Такой пользователь не найден");
+
+            var isAvailableLogin = await IsAvailableLoginAsync(updateUserDto.Login, updateUserDto.UserId);
+
+            if (!isAvailableLogin)
+                throw new InvalidOperationException("Такой логин уже существует");
+
+            var isAvailableEmail = await IsAvailableEmailAsync(updateUserDto.Email, updateUserDto.UserId);
+
+            if (!isAvailableEmail)
+                throw new InvalidOperationException("Такая почта уже существует");
 
             user.Login = updateUserDto.Login;
             user.Email = updateUserDto.Email;
@@ -122,19 +142,18 @@ namespace ReplicaLibrary.Services.Implementations
             user.ProfileDescription = updateUserDto.ProfileDescription;
 
             await replicaDbContext.SaveChangesAsync();
-            return (true, null);
         }
 
         public async Task UpdateUserPasswordAsync(Guid userId, string oldPassword, string newPassword)
         {
             var user = await replicaDbContext.Users
-                .Where(u => u.UserId == userId)
-                .FirstOrDefaultAsync();
+                .FirstOrDefaultAsync(u => u.UserId == userId
+                    && u.DeletedDateTime == null);
 
             if (user is null)
                 throw new InvalidOperationException(nameof(user));
 
-            if (!dataHasher.IsValidData(oldPassword, user.PasswordHash)) // НЕПРАВИЛЬНЫЙ МЕТОД ! ! ! ! !
+            if (!dataHasher.IsValidData(oldPassword, user.PasswordHash))
                 throw new InvalidOperationException("Пароли не совпадают");
 
             var newPasswordHash = dataHasher.GetDataHash(newPassword);
@@ -143,6 +162,18 @@ namespace ReplicaLibrary.Services.Implementations
 
             await replicaDbContext.SaveChangesAsync();
         }
+        public async Task UpdateLastActionAsync(Guid userId)
+        {
+            var user = await replicaDbContext.Users
+                .FirstOrDefaultAsync(u => u.UserId == userId
+                    && u.DeletedDateTime == null);
 
+            if (user is null)
+                throw new InvalidOperationException("Пользователь не найден");
+
+            user.LastActionDateTime = DateTime.UtcNow;
+
+            await replicaDbContext.SaveChangesAsync();
+        }
     }
 }

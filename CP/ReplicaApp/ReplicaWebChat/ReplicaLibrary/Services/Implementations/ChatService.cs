@@ -1,41 +1,42 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReplicaLibrary.Contexts;
-using ReplicaLibrary.DTOs;
-using ReplicaLibrary.DTOs.Create;
 using ReplicaLibrary.DTOs.Read;
-using ReplicaLibrary.Models;
+using ReplicaLibrary.Services.Interfaces;
 
 namespace ReplicaLibrary.Services.Implementations
 {
     public class ChatService(
         ReplicaDbContext replicaDbContext,
-        InterlocutorService interlocutorService,
-        MessageService messageService,
-        GroupService groupService)
+        IInterlocutorService interlocutorService,
+        IMessageService messageService,
+        IGroupService groupService
+        ) : IChatService
     {
         public async Task<PrivateChatDetailsDto> GetPrivateChatDetailsAsync(Guid chatId, Guid userId)
         {
             var chat = await replicaDbContext.Chats
                 .AsNoTracking()
                 .Where(c => c.ChatId == chatId
-                    && c.UserChats.Any(uc => uc.UserId == userId
-                        && uc.LeftDateTime == null
-                        && uc.DeletedDateTime == null
-                        && uc.ClearedDateTime == null))
+                    && c.ChatType.Name == "private"
+                    && c.UserChats
+                        .Any(uc => uc.UserId == userId
+                            && uc.LeftDateTime == null
+                            && (uc.DeletedDateTime == null
+                                || c.Messages
+                                    .Any(m => m.SenderId != userId
+                                        && m.CreatedDateTime > uc.DeletedDateTime))))
                 .Select(c => new PrivateChatDetailsDto
                 {
                     ChatId = chatId
                 }).FirstOrDefaultAsync();
 
             if (chat is null)
-                throw new InvalidOperationException(nameof(chat));
+                throw new InvalidOperationException("Чат не найден");
 
             chat.User = await interlocutorService.GetInterlocutorAsync(userId, chatId);
 
-            if (chat.User is null)
-                throw new InvalidOperationException($"{nameof(chat)} is null");
+            chat.Messages = await messageService.GetPrivateMessagesByChatIdAsync(userId, chatId);
 
-            chat.Messages = await messageService.GetPrivateMessagesByChatIdAsync(userId, chat.User.UserId, chatId);
             return chat;
         }
 
@@ -44,13 +45,14 @@ namespace ReplicaLibrary.Services.Implementations
             var chat = await replicaDbContext.Chats
                 .AsNoTracking()
                 .Where(c => c.ChatId == chatId
-                    && c.UserChats.Any(uc => uc.UserId == userId
-                        && uc.LeftDateTime == null
-                        && uc.DeletedDateTime == null
-                        && uc.ClearedDateTime == null))
+                    && c.ChatType.Name == "group"
+                    && c.UserChats
+                        .Any(uc => uc.UserId == userId
+                            && uc.LeftDateTime == null
+                            && uc.DeletedDateTime == null))
                 .Select(c => new GroupChatDetailsDto
                 {
-                    ChatId = chatId
+                    ChatId = c.ChatId
                 }).FirstOrDefaultAsync();
 
             if (chat is null)
@@ -58,61 +60,34 @@ namespace ReplicaLibrary.Services.Implementations
 
             chat.Group = await groupService.GetGroupAsync(userId, chatId);
 
-            if (chat.Group is null)
-                throw new InvalidOperationException($"{nameof(chat)} is null");
-
             chat.Messages = await messageService.GetGroupMessagesByChatIdAsync(userId, chatId);
+
             return chat;
         }
 
         public async Task DeleteChatForMyselfByIdAsync(Guid chatId, Guid userId)
         {
-            var chat = await replicaDbContext.Chats
-                .Where(c => c.ChatId == chatId
-                    && c.UserChats.Any(uc => uc.UserId == userId
-                        && uc.LeftDateTime == null
-                        && uc.DeletedDateTime == null
-                        && uc.ClearedDateTime == null))
-                .FirstOrDefaultAsync();
-
-            if(chat is null)
-                throw new InvalidOperationException($"Cannot delete chat");
-
-            //
-
-            replicaDbContext.Update(chat);
-            await replicaDbContext.SaveChangesAsync();
-        }
-
-        public async Task DeleteChatForEveryoneByIdAsync(Guid chatId, Guid userId)
-        {
-            var chat = await replicaDbContext.Chats
-                .Where(c => c.ChatId == chatId
-                    && c.UserChats.Any(uc => uc.UserId == userId
-                        && uc.LeftDateTime == null
-                        && uc.DeletedDateTime == null
-                        && uc.ClearedDateTime == null))
-                .FirstOrDefaultAsync();
+            var chat = await replicaDbContext.UserChats
+                .FirstOrDefaultAsync(c => c.ChatId == chatId
+                    && c.UserId == userId
+                    && c.LeftDateTime == null
+                    && c.DeletedDateTime == null);
 
             if (chat is null)
-                throw new InvalidOperationException($"Cannot delete chat");
+                throw new InvalidOperationException("Чат не найден");
 
-            replicaDbContext.Remove(chat);
-            await replicaDbContext.SaveChangesAsync();
-        }
+            var isGroupChat = await replicaDbContext.Chats
+                .AnyAsync(c => c.ChatId == chatId
+                    && c.GroupChats.Any());
 
-        public async Task CreatePrivateChatAsync(CreatePrivateChatDto createPrivateChatDto)
-        {
-            await replicaDbContext.AddAsync(new User //вызов поменяю мб
-            {
-                UserId = createPrivateChatDto.ChatId, //Guid.NewGuid(),
-                //Name = createUserDto.Name,
-                //Login = createUserDto.Login,
-                //Email = createUserDto.Email,
-                //PasswordHash = createUserDto.PasswordHash,
-                //BirthdayDate = createUserDto.BirthdayDate,
-                //RegistrationDateTime = createUserDto.RegistrationDateTime, //может поменяю
-            });
+            var now = DateTime.UtcNow;
+
+            chat.DeletedDateTime = now;
+            chat.ClearedDateTime = now;
+
+            if (isGroupChat)
+                chat.LeftDateTime = now;
+
             await replicaDbContext.SaveChangesAsync();
         }
     }

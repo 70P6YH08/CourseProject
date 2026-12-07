@@ -1,0 +1,40 @@
+@using ReplicaLibrary.Appearance
+@using ReplicaLibrary.Services.Interfaces.DbInterfaces
+@inject IJSRuntime JS
+@inject IServiceScopeFactory Scopes
+@if (!Inline)
+{
+    <button class="gear" aria-label="Настройки интерфейса"
+        aria-expanded="@open" @onclick="() => open = !open">
+        ⚙
+    </button>
+}
+@if (open || Inline)
+{
+    <section class="@(Inline ? "stack" : "prefs stack")">
+        <h2>Оформление</h2>
+        <label>
+            Тема
+            <select value="@theme" @onchange="ChangeTheme">
+                @foreach (var entry in Appearance.Themes)
+                {
+                    <option value="@entry.Key">
+                        @entry.Value
+                    </option>
+                }
+            </select>
+        </label>
+        <label>
+            Размер интерфейса
+            <select value="@size" @onchange="ChangeSize">
+                <option value="80">Компактный</option>
+                <option value="100">Обычный</option>
+                <option value="130">Крупный</option>
+            </select>
+        </label>
+        @if (error != null)
+        {
+            <p role="alert">@error</p>
+        }
+    </section>
+}

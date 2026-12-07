@@ -1,0 +1,106 @@
+@page "/"
+@page "/login"
+@page "/register"
+@page "/code"
+@inject NavigationManager Nav
+
+<PageTitle>@Title · Реплика</PageTitle>
+<main class="auth-page">
+    <Preferences @rendermode="InteractiveServer" />
+    <section class="auth-card">
+        <img class="auth-logo" src="/_content/ReplicaLibrary/logo.png" alt="Реплика" />
+        <h1 class="auth-card__title">
+            @Title
+        </h1>
+        @if (Code)
+        {
+            <p class="auth-card__subtitle">
+                Код из письма действует 5 минут
+            </p>
+        }
+        @if (Error != null || Expired || Registered)
+        {
+            <p role="status">
+                @(Error ?? (Registered
+                    ? "Аккаунт создан. Войдите в чат."
+                    : "Время подтверждения истекло. Войдите ещё раз.")
+                )
+            </p>
+        }
+        <form class="auth-card__form" method="post" action="
+            @($"/account/{(Code
+                ? "confirm"
+                : Register
+                    ? "register"
+                    : "login")}")">
+
+            <AntiforgeryToken />
+            @if (Code)
+            {
+                <label>
+                    Код подтверждения
+                    <input name="code" maxlength="6" minlength="6"
+                        pattern="[0-9]{6}" inputmode="numeric"
+                        autocomplete="one-time-code" autofocus required />
+                </label>
+            }
+            else
+            {
+                <label>
+                    Логин
+                    <input name="login" maxlength="30"
+                        autocomplete="username" required />
+                </label>
+                @if (Register)
+                {
+                    <label>
+                        Имя
+                        <input name="name" maxlength="50"
+                            autocomplete="name" required />
+                    </label>
+                    <label>
+                        Почта
+                        <input type="email" name="email"
+                            maxlength="60" autocomplete="email" required />
+                    </label>
+                    <label>
+                        Дата рождения
+                        <input type="date" name="birthday"
+                            max="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                    </label>
+                }
+                <label>
+                    Пароль
+                    <input type="password" name="password"
+                        autocomplete="
+                            @(Register
+                                ? "new-password"
+                                : "current-password")"
+                        required />
+                </label>
+                @if (Register)
+                {
+                    <small>Логин — 3–10 латинских букв, цифр или _.
+                        Пароль — от 12 символов, со строчной и заглавной латинскими буквами, цифрой и спецсимволом.
+                    </small>
+                }
+            }
+            <button class="primary">
+                @(Code
+                    ? "Подтвердить"
+                    : "Получить код"
+                )
+                </button>
+        </form>
+        <p class="auth-card__footer">
+            <a href="
+                @(Register || Code
+                    ? "/login"
+                    : "/register")">
+                @(Register || Code
+                    ? "Вернуться ко входу"
+                    : "Создать аккаунт")
+            </a>
+        </p>
+    </section>
+</main>

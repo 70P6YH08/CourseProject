@@ -1,0 +1,310 @@
+@page "/chat"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@using ReplicaLibrary.DTOs.Read
+
+<PageTitle>Чаты · Реплика</PageTitle>
+<form id="logout-form" method="post" action="/account/logout">
+    <AntiforgeryToken />
+</form>
+<div class="chat-layout @(selected != null || preview != null ? "has-chat" : "")" @onkeydown="Keyboard">
+    <aside class="chat-sidebar">
+        <div class="chat-sidebar__top">
+            <button aria-label="Меню профиля" @onclick='() => Panel("menu")'>☰</button>
+            <input aria-label="Поиск пользователей и чатов" placeholder="Поиск по имени или логину" @bind="query" @bind:event="oninput" @bind:after="Search" />
+        </div>
+        <div class="chat-sidebar__list">
+            @if (query.Trim().Length > 0)
+            {
+                <h2>Пользователи</h2>
+                @foreach (var person in found)
+                {
+                    <button class="chat-list-item" @onclick="() => OpenPerson(person)">
+                        <span>
+                            <strong>@person.Name</strong>
+                            <small>@@@person.Login</small>
+                        </span>
+                    </button>
+                }
+                @if (found.Count == 0) { <small>Никого не найдено</small> }
+            }
+            <h2>Чаты</h2>
+            @foreach (var c in chats.Where(c => c.ChatName.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase)))
+            {
+                <button @key="c.ChatId" class="chat-list-item @(selected?.ChatId == c.ChatId ? "chat-list-item--active" : "")"
+                    @onclick="() => Open(c)" @oncontextmenu="e => Menu(e,c,null)" @oncontextmenu:preventDefault>
+                    <span class="chat-list-item__content">
+                        <strong class="chat-list-item__name">
+                            @(c.IsGroup ? "# " : "")@c.ChatName
+                        </strong>
+                        <span class="chat-list-item__preview">
+                            @c.LastMessageContent
+                        </span>
+                    </span>
+                    <span class="chat-list-item__meta">@Stamp(c.LastMessageDateTime)
+                    @if (c.UnreadMessageCount > 0)
+                    {
+                        <b>@c.UnreadMessageCount</b>
+                    }
+                    </span>
+                </button>
+            }
+            @if (chats.Count == 0 && query.Length == 0)
+            {
+                <small>Найдите собеседника или создайте группу.</small>
+            }
+        </div>
+    </aside>
+    <main class="chat-main">
+        @if (selected == null && preview == null)
+        {
+            <div class="empty">
+                <img src="/_content/ReplicaLibrary/logo.png" alt="" />
+                <h1>Реплика</h1>
+                <p>Выберите чат, чтобы начать переписку</p>
+            </div>
+        }
+        else
+        {
+            <header class="chat-header">
+                <button class="mobile-back" aria-label="К списку чатов" @onclick="Reset">←</button>
+                <button class="identity" aria-expanded="@info" @onclick="ToggleInfo">
+                    <strong>
+                        @(selected?.ChatName ?? preview?.Name)
+                    </strong>
+                    <small>
+                        @status
+                    </small>
+                </button>
+                @if (selected != null)
+                {
+                    <button class="chat-header__actions" aria-label="Искать сообщения" @onclick="ToggleFilter">
+                        Поиск
+                    </button>
+                }
+            </header>
+            @if (info)
+            {
+                <section class="info stack">
+                    @if (group != null)
+                    {
+                        <strong
+                            >@group.Name
+                        </strong>
+                        <span>
+                            @group.GroupDescription
+                        </span>
+                        @foreach (var m in group.GroupMembers)
+                        {
+                            <div class="line">
+                                <span>
+                                    @m.Name
+                                    <small>
+                                        @(m.RoleName == "owner"
+                                        ? "Владелец · "
+                                        : "")@Presence(m.UserId, m.LastActionDateTime)
+                                    </small>
+                                </span>
+                            @if (Owner && m.UserId != me?.UserId)
+                            {
+                                <button @onclick="() => RemoveMember(m)">
+                                    Исключить
+                                </button>
+                            }
+                            </div>
+                        }
+                        @if (Owner)
+                        {
+                            <button @onclick="EditGroup">
+                                Управление группой
+                            </button>
+                        }
+                    }
+                    else if (peer != null)
+                    {
+                        <strong>
+                            @peer.Name
+                        </strong>
+                        <span>
+                            @@@peer.Login
+                        </span>
+                        <span>
+                            @peer.ProfileDescription
+                        </span>
+                        <small>
+                            День рождения · @peer.BirthdayDate?.ToString("dd.MM")
+                        </small>
+                    }
+                </section>
+            }
+            @if (filterOpen) { <input class="filter" autofocus aria-label="Поиск сообщений" placeholder="Найти сообщение в истории" @bind="filter" @bind:event="oninput" @bind:after="ChangeFilter" /> }
+            <section class="message-list" aria-label="История переписки">
+                @if (more)
+                {
+                    <button @onclick="Older">
+                        Предыдущие сообщения
+                    </button>
+                }
+                @foreach (var msg in rows)
+                {
+                    <article @key="msg.Id" class="message @(msg.Sender == me?.UserId
+                        ? "message--outgoing"
+                        : "message--incoming")">
+                        <button class="message__bubble" @oncontextmenu="e => Menu(e,selected,msg)" @oncontextmenu:preventDefault
+                            @onclick="e =>
+                            {
+                                if (e.Detail == 0)
+                                Menu(e,selected,msg);
+                            }">
+                            @if (selected?.IsGroup == true)
+                            {
+                                <strong>
+                                    @msg.Name
+                                </strong>
+                            }
+                            <span class="message__text">
+                                @msg.Text
+                            </span>
+                            <span class="message__meta">
+                                @(msg.Edited ? "изм. " : "")@Stamp(msg.Time)
+                            </span>
+                        </button>
+                    </article>
+                }
+                @if (rows.Count == 0)
+                {
+                    <p class="hint">
+                        @(filter.Length > 0
+                            ? "Совпадений нет"
+                            : "Сообщений пока нет")
+                    </p>
+                }
+            </section>
+            @if (editing != null)
+            {
+                <div class="line">
+                    Редактирование сообщения
+                    <button @onclick="CancelEdit">
+                        Отмена
+                    </button>
+                </div> }
+            <form class="message-composer" @onsubmit="Send" @onsubmit:preventDefault>
+                <input class="message-composer__input" aria-label="Текст сообщения" placeholder="Сообщение…" maxlength="500" @bind="draft" @bind:event="oninput" />
+                <button class="primary" disabled="@(string.IsNullOrWhiteSpace(draft))">
+                    Отправить
+                </button>
+            </form>
+        }
+    </main>
+</div>
+@if (menuChat != null)
+{
+    <button class="scrim clear" aria-label="Закрыть меню" @onclick="CloseMenu"></button>
+    <div class="context" style="@menuStyle">
+        @if (menuMessage is {} msg)
+        {
+            @if (msg.Sender == me?.UserId)
+            {
+                <button @onclick="BeginEdit">
+                    Изменить
+                </button>
+                <button @onclick="() => DeleteMessage(true)">
+                    Удалить у всех
+                </button>
+            }
+            <button @onclick="() => DeleteMessage(false)">
+                Удалить у себя
+            </button>
+        }
+        else
+        {
+            <button @onclick="ClearHistory">
+                Очистить у себя
+            </button>
+            <button @onclick="DropChat">
+                @(menuChat.IsGroup
+                    ? "Выйти из группы"
+                    : "Удалить чат у себя")
+            </button>
+        }
+    </div>
+}
+@if (panel != "" && me != null)
+{
+    <button class="scrim" aria-label="Закрыть панель" @onclick='() => Panel("")'></button>
+    <aside class="drawer stack">
+        <div class="line">
+            <b>@me.Name</b>
+            <button aria-label="Закрыть панель" @onclick='() => Panel("")'>×</button>
+        </div>
+        @switch (panel)
+        {
+            case "menu":
+                <small>
+                    @@@me.Login
+                </small>
+                <button @onclick='() => Panel("profile")'>
+                    Мой профиль
+                </button>
+                <button @onclick="NewGroup">
+                    Создать группу
+                </button>
+                <button @onclick='() => Panel("settings")'>
+                    Настройки
+                </button>
+                <button form="logout-form">
+                    Выйти из аккаунта
+                </button>
+                break;
+            case "settings":
+                <Preferences Inline UserId="@me.UserId" AccountTheme="@me.Theme" ThemeChanged="t => me.Theme=t" />
+                break;
+            case "profile":
+                <ProfileEditor User="me" Saved="ReloadMe" />
+                break;
+            default:
+                <h2>@(panel == "create"
+                    ? "Новая группа"
+                    : "Управление группой")
+                </h2>
+                <form class="stack" @onsubmit="SaveGroup" @onsubmit:preventDefault>
+                    <label>
+                        Название
+                        <input maxlength="60" required @bind="groupName" />
+                        </label>
+                    <label>
+                        Описание
+                        <textarea maxlength="300" @bind="description"></textarea>
+                    </label>
+                    <button class="primary">
+                        @(panel == "create"
+                            ? "Создать"
+                            : "Сохранить")
+                    </button>
+                </form>
+                @if (panel == "manage" && Owner)
+                {
+                    <label>
+                        Пригласить участника
+                        <input placeholder="Имя или логин" @bind="inviteQuery" @bind:event="oninput" @bind:after="FindMembers" />
+                    </label>
+                    @foreach (var person in candidates)
+                    {
+                        <button @onclick="() => Invite(person)">
+                            @person.Name · @person.Login ＋
+                        </button> }
+                    <button @onclick="DeleteGroup">
+                        Удалить группу у всех
+                    </button>
+                }
+                break;
+        }
+    </aside>
+}
+@if (error != null)
+{
+    <div class="toast" role="alert">
+        @error
+        <button aria-label="Закрыть уведомление" @onclick="() => error=null">×</button>
+    </div>
+}

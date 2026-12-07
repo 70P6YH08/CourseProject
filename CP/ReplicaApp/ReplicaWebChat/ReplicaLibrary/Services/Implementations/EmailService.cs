@@ -1,10 +1,10 @@
 ﻿using MailKit;
 using MailKit.Net.Smtp;
+using MailKit.Security;
 using Microsoft.Extensions.Options;
 using MimeKit;
 using ReplicaLibrary.Options;
 using ReplicaLibrary.Services.Interfaces;
-using System.Security.Cryptography;
 
 namespace ReplicaLibrary.Services.Implementations
 {
@@ -31,7 +31,7 @@ namespace ReplicaLibrary.Services.Implementations
             {
                 HtmlBody = $"""
                     <html>
-                        <body
+                        <body>
                             <h2>Код: {code}</h2>
                             <h4>Время действия кода: 5 минут</h4>
                         </body>
@@ -41,11 +41,16 @@ namespace ReplicaLibrary.Services.Implementations
 
             message.Body = messageBody.ToMessageBody();
 
+
+            var socketOptions = _smtpOptions.UseSsl
+                ? SecureSocketOptions.SslOnConnect
+                : SecureSocketOptions.StartTls;
             try
             {
+
                 using (SmtpClient smtpClient = new())
                 {
-                    await smtpClient.ConnectAsync(_smtpOptions.Host, _smtpOptions.Port);
+                    await smtpClient.ConnectAsync(_smtpOptions.Host, _smtpOptions.Port, socketOptions);
 
                     await smtpClient.AuthenticateAsync(_smtpOptions.SenderAddress, _smtpOptions.Password);
 
@@ -54,21 +59,10 @@ namespace ReplicaLibrary.Services.Implementations
                     await smtpClient.DisconnectAsync(true);
                 }
             }
-
-            catch (SmtpCommandException ex)
-            {
-                logService.LogError(ex.ToString());
-                throw;
-            }
-
-            catch (SmtpProtocolException ex)
-            {
-                logService.LogError(ex.ToString());
-            }
-
             catch (Exception ex)
             {
                 logService.LogError(ex.ToString());
+                throw;
             }
         }
     }

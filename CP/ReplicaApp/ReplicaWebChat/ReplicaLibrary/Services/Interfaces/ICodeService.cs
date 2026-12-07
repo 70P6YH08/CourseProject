@@ -8,5 +8,6 @@ namespace ReplicaLibrary.Services.Interfaces
     {
         bool IsCorrectCode(string codeKey, string code);
         string GenerateAndCachingCode(string codeKey);
+        void RemoveCode(string codeKey);
     }
 }

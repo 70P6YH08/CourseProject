@@ -1,0 +1,87 @@
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.staticwebassets.runtime.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.staticwebassets.endpoints.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.deps.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.runtimeconfig.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.dll
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.pdb
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\EmbeddedAttribute.cs
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.csproj.AssemblyReference.cache
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.AssemblyInfoInputs.cache
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.AssemblyInfo.cs
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.csproj.CoreCompileInputs.cache
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\scopedcss\bundle\ReplicaLibrary.styles.css
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.ReplicaLibrary.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.ReplicaLibrary.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.build.ReplicaLibrary.props
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.buildMultiTargeting.ReplicaLibrary.props
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.buildTransitive.ReplicaLibrary.props
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.pack.json
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.dll
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\refint\ReplicaLibrary.dll
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.pdb
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.genruntimeconfig.cache
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ref\ReplicaLibrary.dll
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\8zqiwfj01v-{0}-hdcv1u0034-hdcv1u0034.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\x1bzgf6kf2-{0}-ysqh0t9g2i-ysqh0t9g2i.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\phfw6gnaz5-{0}-k3bu5tle1x-k3bu5tle1x.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\04tqov9ev2-{0}-8nvzgdkawr-8nvzgdkawr.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\29h0gav93s-{0}-af76bnt451-af76bnt451.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\z2b2a4gy77-{0}-0ooo7hwkpc-0ooo7hwkpc.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\7re0jiotcf-{0}-6y10wu3y3d-6y10wu3y3d.gz
+C:\Users\gorbu\Downloads\Telegram Desktop\ReplicaWebChat-ready\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\j22xiiszz8-{0}-3s1i8b2n30-3s1i8b2n30.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.staticwebassets.endpoints.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.staticwebassets.runtime.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.deps.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.runtimeconfig.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.dll
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\bin\Debug\net10.0\ReplicaLibrary.pdb
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\EmbeddedAttribute.cs
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.csproj.AssemblyReference.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.AssemblyInfoInputs.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.AssemblyInfo.cs
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.csproj.CoreCompileInputs.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.sourcelink.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\scopedcss\bundle\ReplicaLibrary.styles.css
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\8zqiwfj01v-{0}-hdcv1u0034-hdcv1u0034.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\x1bzgf6kf2-{0}-ysqh0t9g2i-ysqh0t9g2i.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\phfw6gnaz5-{0}-k3bu5tle1x-k3bu5tle1x.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\04tqov9ev2-{0}-8nvzgdkawr-8nvzgdkawr.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\29h0gav93s-{0}-af76bnt451-af76bnt451.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\z2b2a4gy77-{0}-0ooo7hwkpc-0ooo7hwkpc.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\7re0jiotcf-{0}-6y10wu3y3d-6y10wu3y3d.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\compressed\j22xiiszz8-{0}-3s1i8b2n30-3s1i8b2n30.gz
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.ReplicaLibrary.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.ReplicaLibrary.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.build.ReplicaLibrary.props
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.buildMultiTargeting.ReplicaLibrary.props
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets\msbuild.buildTransitive.ReplicaLibrary.props
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.pack.json
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.dll
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\refint\ReplicaLibrary.dll
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.pdb
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ReplicaLibrary.genruntimeconfig.cache
+C:\Users\gorbu\Desktop\All\collage\4year1semestr\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaLibrary\obj\Debug\net10.0\ref\ReplicaLibrary.dll

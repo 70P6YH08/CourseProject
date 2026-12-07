@@ -1,0 +1,54 @@
+@using ReplicaLibrary.DTOs.Read
+@using ReplicaLibrary.DTOs.Update
+@using ReplicaLibrary.Services.Interfaces.DbInterfaces
+@using ReplicaLibrary.Services.Interfaces.HelperInterfaces
+@inject IServiceScopeFactory Scopes
+@inject IJSRuntime JS
+
+<section class="stack">
+    <h2>Мой профиль</h2>
+
+    <form class="stack" @onsubmit="Save" @onsubmit:preventDefault>
+        <label>
+            Имя<input required maxlength="50" @bind="edit.Name" />
+        </label>
+        <label>
+            Логин<input required maxlength="30" @bind="edit.Login" />
+        </label>
+        <label>
+            Почта<input required type="email" maxlength="60" @bind="edit.Email" />
+        </label>
+        <label>
+            День рождения<input required type="date" @bind="edit.BirthdayDate" />
+        </label>
+        <label>
+            О себе<textarea maxlength="300" @bind="edit.ProfileDescription"/>
+        </label>
+        <button class="primary">
+            Сохранить профиль
+        </button>
+    </form>
+
+    <details>
+        <summary>
+            Изменить пароль
+        </summary>
+        <form class="stack" @onsubmit="Password" @onsubmit:preventDefault>
+            <label>
+                Текущий пароль<input type="password" required autocomplete="current-password" @bind="oldPassword" />
+            </label>
+            <label>
+                Новый пароль<input type="password" required autocomplete="new-password" @bind="newPassword" />
+            </label>
+            <button>
+                Сохранить пароль
+            </button>
+        </form>
+    </details>
+
+    <button @onclick="Delete">
+        Удалить аккаунт
+    </button>
+
+    <p role="status">@status</p>
+</section>
