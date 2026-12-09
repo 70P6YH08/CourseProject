@@ -9,6 +9,7 @@ using ReplicaWebApp.Components;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddReplicaServices(builder.Configuration);
+
 builder.Services.AddSingleton<LoginSessions>();
 builder.Services.AddScoped<ChatConnection>();
 builder.Services.AddScoped<CircuitHandler>(sp =>

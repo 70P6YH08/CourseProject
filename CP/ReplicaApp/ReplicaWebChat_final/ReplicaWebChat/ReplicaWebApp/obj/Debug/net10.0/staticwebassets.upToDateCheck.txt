@@ -50,7 +50,6 @@ C:\Users\0109-06\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.1
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\app.css
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
-C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
@@ -94,5 +93,6 @@ C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\R
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\replica.js
 C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\Components\Layout\ReconnectModal.razor.js
+C:\temp\ispp31\CourseProject\CP\ReplicaApp\ReplicaWebChat_final\ReplicaWebChat\ReplicaWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
 C:\Users\0109-06\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.web.js
 C:\Users\0109-06\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.server.js

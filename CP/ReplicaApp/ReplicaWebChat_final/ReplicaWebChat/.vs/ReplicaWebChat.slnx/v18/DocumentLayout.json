@@ -1,38 +1,12 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|c:\\temp\\ispp31\\courseproject\\cp\\replicaapp\\replicawebchat_final\\replicawebchat\\replicalibrary\\services\\implementations\\dbservices\\interlocutorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A404FE70-FC28-D45B-22DE-532B131C3DBA}|ReplicaLibrary\\ReplicaLibrary.csproj|solutionrelative:replicalibrary\\services\\implementations\\dbservices\\interlocutorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "InterlocutorService.cs",
-              "DocumentMoniker": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\Services\\Implementations\\DbServices\\InterlocutorService.cs",
-              "RelativeDocumentMoniker": "ReplicaLibrary\\Services\\Implementations\\DbServices\\InterlocutorService.cs",
-              "ToolTip": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\Services\\Implementations\\DbServices\\InterlocutorService.cs",
-              "RelativeToolTip": "ReplicaLibrary\\Services\\Implementations\\DbServices\\InterlocutorService.cs",
-              "ViewState": "AgIAAHQAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T06:56:01.444Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            }
-          ]
-        }
-      ]
+      "DocumentGroups": []
     }
   ]
 }
