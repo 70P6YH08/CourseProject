@@ -1,43 +1,43 @@
 {
   "Files": [
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\base.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\base.css",
       "PackagePath": "staticwebassets\\base.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\fonts\\CascadiaCode.woff2",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\fonts\\CascadiaCode.woff2",
       "PackagePath": "staticwebassets\\fonts\\CascadiaCode.woff2"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\logo.png",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\logo.png",
       "PackagePath": "staticwebassets\\logo.png"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-bee.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-bee.css",
       "PackagePath": "staticwebassets\\themes\\theme-bee.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-childlike.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-childlike.css",
       "PackagePath": "staticwebassets\\themes\\theme-childlike.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-forest.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-forest.css",
       "PackagePath": "staticwebassets\\themes\\theme-forest.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-moon.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-moon.css",
       "PackagePath": "staticwebassets\\themes\\theme-moon.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-red.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-red.css",
       "PackagePath": "staticwebassets\\themes\\theme-red.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-urban.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-urban.css",
       "PackagePath": "staticwebassets\\themes\\theme-urban.css"
     },
     {
-      "Id": "C:\\temp\\ispp31\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-y2k.css",
+      "Id": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\CourseProject\\CP\\ReplicaApp\\ReplicaWebChat_final\\ReplicaWebChat\\ReplicaLibrary\\wwwroot\\themes\\theme-y2k.css",
       "PackagePath": "staticwebassets\\themes\\theme-y2k.css"
     },
     {

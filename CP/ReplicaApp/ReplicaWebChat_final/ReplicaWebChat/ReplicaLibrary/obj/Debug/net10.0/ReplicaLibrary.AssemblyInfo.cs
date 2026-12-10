@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReplicaLibrary")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b915321738691908bcc500595a28c7b2a8292e30")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+11896781d026df6c7ae1814c314fcc42a13d7e13")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReplicaLibrary")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReplicaLibrary")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
