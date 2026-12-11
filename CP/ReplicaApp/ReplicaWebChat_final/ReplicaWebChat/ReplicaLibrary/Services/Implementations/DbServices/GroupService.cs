@@ -4,15 +4,35 @@ using ReplicaLibrary.DTOs.Read;
 using ReplicaLibrary.DTOs.Update;
 using ReplicaLibrary.Models;
 using ReplicaLibrary.Services.Interfaces.DbInterfaces;
+using ReplicaLibrary.Services.Interfaces.HelperInterfaces;
 
 namespace ReplicaLibrary.Services.Implementations.DbServices
 {
-    public class GroupService(ReplicaDbContext replicaDbContext) : IGroupService
+    public class GroupService(
+        ReplicaDbContext replicaDbContext,
+        ILogService logService
+        ) : IGroupService
     {
         public async Task AddUserToGroupByIdAsync(Guid userId, Guid chatId, Guid ownerId)
         {
             if (userId == ownerId)
                 throw new InvalidOperationException("Нельзя добавлять самого себя");
+
+            var isExistsUser = await replicaDbContext.Users
+                .AsNoTracking()
+                .AnyAsync(u => u.UserId == userId
+                    && u.DeletedDateTime == null);
+
+            if (!isExistsUser)
+                throw new InvalidOperationException("Пользователь не найден");
+
+            var isExistsGroup = await replicaDbContext.Chats
+                .AsNoTracking()
+                .AnyAsync(c => c.ChatId == chatId
+                    && c.GroupChats.Any());
+
+            if (!isExistsGroup)
+                throw new InvalidOperationException("Группа не найдена");
 
             var isOwner = await replicaDbContext.UserChats
                 .AsNoTracking()
@@ -23,23 +43,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     && uc.Role.Name == "owner");
 
             if (!isOwner)
-                throw new UnauthorizedAccessException("Не достаточно прав");
-
-            var isExistsGroup = await replicaDbContext.Chats
-                .AsNoTracking()
-                .AnyAsync(c => c.ChatId == chatId
-                    && c.GroupChats.Any());
-
-            if (!isExistsGroup)
-                throw new InvalidOperationException("Группа не найдена");
-
-            var isExistsUser = await replicaDbContext.Users
-                .AsNoTracking()
-                .AnyAsync(u => u.UserId == userId
-                    && u.DeletedDateTime == null);
-
-            if (!isExistsUser)
-                throw new InvalidOperationException("Пользователь не найден");
+                throw new UnauthorizedAccessException("Недостаточно прав");
 
             var existingMember = await replicaDbContext.UserChats
                 .FirstOrDefaultAsync(uc => uc.ChatId == chatId
@@ -163,7 +167,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     && uc.Role.Name == "owner");
 
             if (!isOwner)
-                throw new UnauthorizedAccessException("Не достаточно прав");
+                throw new UnauthorizedAccessException("Недостаточно прав");
 
             var group = await replicaDbContext.GroupChats
                 .FirstOrDefaultAsync(g => g.GroupId == updateGroupDto.GruopId
@@ -219,7 +223,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     && uc.Role.Name == "owner");
 
             if (!isOwner)
-                throw new UnauthorizedAccessException("Не достаточно прав");
+                throw new UnauthorizedAccessException("Недостаточно прав");
 
             replicaDbContext.Remove(group);
             await replicaDbContext.SaveChangesAsync();
@@ -247,7 +251,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     && uc.Role.Name == "owner");
 
             if (!isOwner)
-                throw new UnauthorizedAccessException("Не достаточно прав");
+                throw new UnauthorizedAccessException("Недостаточно прав");
 
             var existingMember = await replicaDbContext.UserChats
                 .FirstOrDefaultAsync(uc => uc.UserId == memberId
@@ -359,9 +363,10 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
 
                 return chatId;
             }
-            catch
+            catch(Exception ex)
             {
                 await transaction.RollbackAsync();
+                logService.LogError(ex, ex.ToString());
                 throw;
             }
         }

@@ -55,16 +55,18 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                 .Where(m => m.ChatId == chatId
                     && m.Chat.ChatType.Name == "group"
                     && m.Chat.UserChats
-                    .Any(uc => uc.UserId == userId
-                        && uc.LeftDateTime == null
-                        && uc.DeletedDateTime == null
-                        && m.CreatedDateTime >= uc.JoinedDateTime
-                        && (uc.ClearedDateTime == null
-                            || m.CreatedDateTime >= uc.ClearedDateTime))
+                        .Any(uc => uc.UserId == userId
+                            && uc.LeftDateTime == null
+                            && uc.DeletedDateTime == null
+                            && m.CreatedDateTime >= uc.JoinedDateTime
+                            && (uc.ClearedDateTime == null
+                                || m.CreatedDateTime >= uc.ClearedDateTime))
                     && !m.UsersDeletedMessages
                         .Any(r => r.UsersUserId == userId))
-                .Where(m => filter == "" || m.Content.Contains(filter))
-                .OrderByDescending(m => m.CreatedDateTime).ThenByDescending(m => m.MessageId)
+                .Where(m => filter == ""
+                    || m.Content.Contains(filter))
+                .OrderByDescending(m => m.CreatedDateTime)
+                .ThenByDescending(m => m.MessageId)
                 .Take(limit)
                 .Select(m => new GroupMessageDto
                 {
@@ -76,7 +78,8 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     EditedDateTime = m.EditedDateTime,
                     ReadByCount = m.UsersReadMessages.Count()
                 })
-                .OrderBy(m => m.CreatedDateTime).ThenBy(m => m.MessageId)
+                .OrderBy(m => m.CreatedDateTime)
+                .ThenBy(m => m.MessageId)
                 .ToListAsync();
 
             return messages;
@@ -136,9 +139,10 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     && m.ChatId == chatId);
 
             if (message is null)
-                throw new InvalidOperationException($"Cannot delete message");
+                throw new InvalidOperationException($"Сообщение не найдено");
 
             var hasRights = await replicaDbContext.UserChats
+                .AsNoTracking()
                 .AnyAsync(uc => uc.UserId == userId
                     && uc.ChatId == chatId
                     && uc.LeftDateTime == null
@@ -165,6 +169,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                 throw new InvalidOperationException("Нельзя удалить сообщение");
 
             var hasRights = await replicaDbContext.UserChats
+                .AsNoTracking()
                 .AnyAsync(uc => uc.UserId == userId
                     && uc.ChatId == chatId
                     && uc.LeftDateTime == null
@@ -174,6 +179,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                 throw new InvalidOperationException("Недостаточно прав");
 
             var isDeletedMessage = await replicaDbContext.UsersDeletedMessages
+                .AsNoTracking()
                 .AnyAsync(um => um.MessageId == messageId
                     && um.UsersUserId == userId);
 
@@ -203,7 +209,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                             && x.DeletedDateTime == null));
 
             if (message is null)
-                throw new InvalidOperationException("Сообщение не надено или нет прав на его изменение");
+                throw new InvalidOperationException("Сообщение не надено");
 
             message.Content = updateMessageDto.Content;
             message.EditedDateTime = DateTime.UtcNow;

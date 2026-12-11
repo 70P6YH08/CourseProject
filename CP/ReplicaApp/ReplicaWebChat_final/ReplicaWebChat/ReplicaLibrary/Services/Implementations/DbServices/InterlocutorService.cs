@@ -4,12 +4,14 @@ using ReplicaLibrary.DTOs.Create;
 using ReplicaLibrary.DTOs.Read;
 using ReplicaLibrary.Models;
 using ReplicaLibrary.Services.Interfaces.DbInterfaces;
+using ReplicaLibrary.Services.Interfaces.HelperInterfaces;
 
 namespace ReplicaLibrary.Services.Implementations.DbServices
 {
     public class InterlocutorService(
         ReplicaDbContext replicaDbContext,
-        IMessageService messageService
+        IMessageService messageService,
+        ILogService logService
         ) : IInterlocutorService
     {
         public async Task<InterlocutorDto> GetInterlocutorAsync(Guid userId, Guid chatId)
@@ -68,17 +70,19 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
             try
             {
                 var usersExist = await replicaDbContext.Users
-                    .CountAsync(u => (u.UserId == userId
-                        || u.UserId == interlocutorId)
-                        && u.DeletedDateTime == null);
+                    .CountAsync(u => u.DeletedDateTime == null
+                        && (u.UserId == userId
+                            || u.UserId == interlocutorId));
 
                 if (usersExist != 2)
                     throw new InvalidOperationException("Пользователь не найден");
 
                 var existingChat = await replicaDbContext.Chats
                     .Where(c => c.ChatType.Name == "private"
-                        && c.UserChats.Any(uc => uc.UserId == userId)
-                        && c.UserChats.Any(uc => uc.UserId == interlocutorId))
+                        && c.UserChats
+                            .Any(uc => uc.UserId == userId)
+                        && c.UserChats
+                            .Any(uc => uc.UserId == interlocutorId))
                     .Select(c => c.ChatId)
                     .FirstOrDefaultAsync();
 
@@ -103,9 +107,10 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
 
                 return chatId;
             }
-            catch
+            catch(Exception ex)
             {
                 await transaction.RollbackAsync();
+                logService.LogError(ex, ex.ToString());
                 throw;
             }
         }
@@ -159,11 +164,26 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                 },
             };
 
-            await replicaDbContext.Chats.AddAsync(chat);
-            await replicaDbContext.UserChats.AddRangeAsync(chatUsers);
-            await replicaDbContext.SaveChangesAsync();
 
-            return chatId;
+            await using var transaction = await replicaDbContext.Database.BeginTransactionAsync();
+
+            try
+            {
+                await replicaDbContext.Chats.AddAsync(chat);
+                await replicaDbContext.UserChats.AddRangeAsync(chatUsers);
+
+                await replicaDbContext.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+
+                return chatId;
+            }
+            catch(Exception ex)
+            {
+                await transaction.RollbackAsync();
+                logService.LogError(ex, ex.ToString());
+                throw;
+            }
         }
 
         private async Task RestorePrivateChatAsync(Guid userId, Guid chatId)

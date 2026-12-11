@@ -153,7 +153,7 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                     && u.DeletedDateTime == null);
 
             if (user is null)
-                throw new InvalidOperationException(nameof(user));
+                throw new InvalidOperationException("Пользователь не найден");
 
             if (!dataHasher.IsValidData(oldPassword, user.PasswordHash))
                 throw new InvalidOperationException("Пароли не совпадают");
@@ -171,8 +171,11 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                 throw new ArgumentException("Неизвестная тема");
 
             var user = await replicaDbContext.Users
-                .SingleAsync(u => u.UserId == userId
+                .FirstOrDefaultAsync(u => u.UserId == userId
                     && u.DeletedDateTime == null);
+
+            if(user is null)
+                throw new InvalidOperationException("Пользователь не найден");
 
             user.Theme = theme;
             await replicaDbContext.SaveChangesAsync();

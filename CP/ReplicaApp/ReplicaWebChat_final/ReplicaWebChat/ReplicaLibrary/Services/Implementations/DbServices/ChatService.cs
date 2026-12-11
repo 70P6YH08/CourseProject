@@ -68,9 +68,18 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
 
         public async Task ClearChatAsync(Guid chatId, Guid userId)
         {
-            var membership = await replicaDbContext.UserChats.SingleOrDefaultAsync(x => x.ChatId == chatId && x.UserId == userId && x.LeftDateTime == null && x.DeletedDateTime == null)
-                ?? throw new InvalidOperationException("Чат недоступен");
-            await using var transaction = await replicaDbContext.Database.BeginTransactionAsync();
+            var membership = await replicaDbContext.UserChats
+                .FirstOrDefaultAsync(x => x.ChatId == chatId
+                    && x.UserId == userId
+                    && x.LeftDateTime == null
+                    && x.DeletedDateTime == null);
+            
+            if(membership is null)
+                throw new InvalidOperationException("Чат недоступен");
+
+            await using var transaction = await replicaDbContext.Database
+                .BeginTransactionAsync();
+
             membership.ClearedDateTime = await ClearBoundaryAsync(chatId, userId);
             await replicaDbContext.SaveChangesAsync();
             await transaction.CommitAsync();
@@ -91,7 +100,9 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
                 .AnyAsync(c => c.ChatId == chatId
                     && c.GroupChats.Any());
 
-            await using var transaction = await replicaDbContext.Database.BeginTransactionAsync();
+            await using var transaction = await replicaDbContext.Database
+                .BeginTransactionAsync();
+
             var now = await ClearBoundaryAsync(chatId, userId);
 
             chat.DeletedDateTime = now;
@@ -110,14 +121,14 @@ namespace ReplicaLibrary.Services.Implementations.DbServices
             var boundary = now.AddTicks(-(now.Ticks % TimeSpan.TicksPerSecond));
 
             var messages = await replicaDbContext.Messages
-                .Where(m => m.ChatId == chatId &&
-                    m.CreatedDateTime >= boundary)
+                .Where(m => m.ChatId == chatId
+                    && m.CreatedDateTime >= boundary)
                 .Select(m => m.MessageId)
                 .ToListAsync();
 
             var deletedMessages = await replicaDbContext.UsersDeletedMessages
-                .Where(m => m.UsersUserId == userId &&
-                    messages.Contains(m.MessageId))
+                .Where(m => m.UsersUserId == userId
+                    && messages.Contains(m.MessageId))
                 .Select(m => m.MessageId)
                 .ToListAsync();
 
